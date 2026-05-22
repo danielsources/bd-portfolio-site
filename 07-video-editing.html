@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="en" data-discipline="video">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Editor, Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/wireframe.css">
+  <style>
+    /* VIDEO page: NLE timeline aesthetic ================================== */
+    body { background: var(--bg); }
+
+    /* === HERO ============================================================ */
+    .video-hero { padding: 80px 24px 56px; }
+    .video-hero-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 64px;
+      align-items: center;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+    .video-hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .video-hero-eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ef4444;
+      animation: rec-blink 1.6s infinite;
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
+    }
+    @keyframes rec-blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .video-hero h1 {
+      margin: 20px 0 16px;
+      font-size: clamp(36px, 4.4vw, 56px);
+      letter-spacing: -0.02em;
+    }
+    .video-hero p {
+      color: var(--text-muted);
+      font-size: 18px;
+      max-width: 540px;
+      margin-bottom: 36px;
+    }
+    .video-hero-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 32px 0 24px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 0;
+      font-family: var(--font-mono);
+    }
+    .video-hero-meta-item .v {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .video-hero-meta-item .v small {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .video-hero-meta-item .l {
+      font-size: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 8px;
+    }
+
+    /* === NLE TIMELINE (hero visual = editor timeline) ================== */
+    .nle {
+      background: #0e0e10;
+      border: 1px solid #1f1f23;
+      border-radius: 12px;
+      overflow: hidden;
+      font-family: var(--font-mono);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    }
+    .nle-head {
+      background: #16161a;
+      border-bottom: 1px solid #1f1f23;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .nle-head strong { color: rgba(255,255,255,0.85); }
+    .nle-viewer {
+      aspect-ratio: 16 / 8;
+      background: #0a0a0c;
+      border-bottom: 1px solid #1f1f23;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .nle-viewer-frame {
+      width: 70%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #1e1b4b, #312e81);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.45);
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      position: relative;
+      overflow: hidden;
+    }
+    .nle-viewer-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.4) 100%);
+    }
+    .nle-viewer-frame span {
+      position: relative;
+      z-index: 1;
+    }
+    .nle-viewer-tc {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(0,0,0,0.6);
+      color: #4ade80;
+      padding: 3px 8px;
+      border-radius: 3px;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+    }
+    .nle-viewer-rec {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      color: #ef4444;
+      letter-spacing: 0.08em;
+    }
+    .nle-viewer-rec::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ef4444;
+      animation: rec-blink 1.6s infinite;
+    }
+    .nle-transport {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      padding: 10px;
+      background: #131316;
+      border-bottom: 1px solid #1f1f23;
+      color: rgba(255,255,255,0.55);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+    }
+    .nle-transport .key {
+      display: inline-block;
+      padding: 2px 8px;
+      background: #1f1f23;
+      border: 1px solid #2a2a30;
+      border-radius: 3px;
+      font-size: 10px;
+      color: rgba(255,255,255,0.7);
+      margin: 0 3px;
+    }
+    .nle-tracks { padding: 12px 0; background: #0e0e10; }
+    .nle-track {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      align-items: stretch;
+      border-bottom: 1px solid #16161a;
+      min-height: 36px;
+    }
+    .nle-track-label {
+      padding: 8px 12px;
+      font-size: 10px;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-right: 1px solid #1f1f23;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nle-track-label .ltype {
+      font-size: 9px;
+      padding: 1px 5px;
+      border-radius: 2px;
+      background: #1f1f23;
+      color: rgba(255,255,255,0.75);
+    }
+    .nle-track-content {
+      display: flex;
+      gap: 2px;
+      padding: 4px;
+      position: relative;
+    }
+    .nle-clip {
+      height: 28px;
+      border-radius: 3px;
+      padding: 6px 8px;
+      font-size: 9px;
+      color: rgba(255,255,255,0.95);
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .nle-clip-v { background: linear-gradient(135deg, #4f46e5, #4338ca); }
+    .nle-clip-v2 { background: linear-gradient(135deg, #6366f1, #4338ca); }
+    .nle-clip-a { background: linear-gradient(135deg, #059669, #047857); }
+    .nle-clip-a2 { background: linear-gradient(135deg, #0d9488, #0f766e); }
+    .nle-clip-t { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .nle-clip-c { background: linear-gradient(135deg, #ec4899, #db2777); }
+    .nle-playhead {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: #4ade80;
+      pointer-events: none;
+    }
+    .nle-playhead::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: -5px;
+      width: 11px;
+      height: 8px;
+      background: #4ade80;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+    .nle-ruler {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      background: #16161a;
+      border-bottom: 1px solid #1f1f23;
+      font-size: 9px;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.06em;
+    }
+    .nle-ruler-bar {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 12px;
+      border-left: 1px solid #1f1f23;
+    }
+
+    /* === SECTION SCAFFOLD =============================================== */
+    .video-section { padding: 96px 24px; }
+    .video-section-inner { max-width: var(--max-width); margin: 0 auto; }
+    .video-section-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .video-section-num::before {
+      content: "";
+      display: inline-block;
+      width: 28px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    /* === REEL ROW (thumbnails grid, "selected work") =================== */
+    .reel-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 40px;
+    }
+    .reel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: all 0.18s;
+    }
+    .reel-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+    .reel-thumb {
+      aspect-ratio: 16 / 9;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: rgba(255,255,255,0.6);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .reel-thumb-1 { background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 60%, #818cf8 100%); }
+    .reel-thumb-2 { background: linear-gradient(135deg, #312e81 0%, #6366f1 70%, #1e1b4b 100%); }
+    .reel-thumb-3 { background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #4338ca 100%); }
+    .reel-thumb-4 { background: linear-gradient(135deg, #4338ca 0%, #fafaf9 100%); color: rgba(0,0,0,0.55); }
+    .reel-thumb-5 { background: linear-gradient(135deg, #1f2937, #111827); }
+    .reel-thumb-6 { background: linear-gradient(135deg, #4338ca 30%, #ec4899 100%); }
+    .reel-thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+    .reel-thumb-play {
+      width: 48px;
+      height: 48px;
+      background: rgba(255,255,255,0.92);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+    .reel-thumb-play::after {
+      content: "";
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 8px 0 8px 13px;
+      border-color: transparent transparent transparent #0a0a0c;
+      margin-left: 3px;
+    }
+    .reel-thumb-tc {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(0,0,0,0.7);
+      color: #4ade80;
+      padding: 3px 8px;
+      border-radius: 3px;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      font-family: var(--font-mono);
+    }
+    .reel-thumb-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(0,0,0,0.7);
+      color: rgba(255,255,255,0.9);
+      padding: 3px 8px;
+      border-radius: 3px;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+    }
+    .reel-body { padding: 18px 20px 22px; }
+    .reel-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .reel-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.01em; line-height: 1.3; }
+    .reel-desc { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    /* === CASE STUDY (timeline-anchored cut breakdown) ================== */
+    .cut-study {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .cut-study-head {
+      padding: 28px 32px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: end;
+      border-bottom: 1px solid var(--border);
+    }
+    .cut-study-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .cut-study-title { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; max-width: 600px; }
+    .cut-study-meter {
+      text-align: right;
+      font-family: var(--font-mono);
+    }
+    .cut-study-meter-v {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .cut-study-meter-l {
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+    .cut-study-body {
+      padding: 28px 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+    }
+    .cut-study-body h4 {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .cut-study-body p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+    .cut-study-body p + h4 { margin-top: 16px; }
+    .beatmap {
+      background: #0e0e10;
+      border-radius: 8px;
+      padding: 16px;
+      font-family: var(--font-mono);
+      color: rgba(255,255,255,0.6);
+      font-size: 11px;
+    }
+    .beatmap-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #1f1f23;
+    }
+    .beatmap-row {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 12px;
+      padding: 6px 0;
+      align-items: center;
+    }
+    .beatmap-tc { color: #4ade80; font-size: 10px; }
+    .beatmap-bar {
+      height: 8px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #4338ca, #6366f1);
+      position: relative;
+    }
+    .beatmap-bar-2 { background: linear-gradient(90deg, #059669, #10b981); }
+    .beatmap-bar-3 { background: linear-gradient(90deg, #d97706, #f59e0b); }
+    .beatmap-bar-4 { background: linear-gradient(90deg, #ec4899, #f472b6); }
+    .beatmap-bar-5 { background: linear-gradient(90deg, #1e293b, #475569); }
+    .beatmap-bar span {
+      position: absolute;
+      left: 8px;
+      top: -3px;
+      font-size: 9px;
+      color: rgba(255,255,255,0.85);
+      letter-spacing: 0.04em;
+    }
+    .beatmap-foot {
+      padding-top: 10px;
+      margin-top: 10px;
+      border-top: 1px solid #1f1f23;
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.35);
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+    }
+    .beatmap-foot strong { color: rgba(255,255,255,0.8); }
+
+    /* === EDITOR PRINCIPLES ============================================== */
+    .editor-principles {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0;
+      margin-top: 40px;
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+    }
+    .editor-principle {
+      padding: 28px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .editor-principle-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .editor-principle-num::before {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: var(--accent);
+    }
+    .editor-principle h3 { font-size: 18px; margin-bottom: 8px; letter-spacing: -0.01em; }
+    .editor-principle p { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+
+    /* === STACK ROW (tools as edit-deck slots) ========================== */
+    .editor-stack {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 12px;
+      margin-top: 32px;
+    }
+    .editor-stack-cell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px 12px;
+      text-align: center;
+    }
+    .editor-stack-cell .badge {
+      width: 36px;
+      height: 36px;
+      background: var(--accent);
+      color: white;
+      border-radius: 8px;
+      margin: 0 auto 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .editor-stack-cell .nm { font-size: 12px; font-weight: 600; }
+    .editor-stack-cell .use { font-family: var(--font-mono); font-size: 9px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
+
+    /* === RATES (priced by deliverable) ================================= */
+    .video-rates {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 40px;
+    }
+    .video-rate {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .video-rate.featured {
+      border-color: var(--accent);
+      border-width: 2px;
+      background: var(--accent-soft);
+    }
+    .video-rate-name {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .video-rate h3 { font-size: 20px; margin: 8px 0 12px; letter-spacing: -0.015em; }
+    .video-rate-price { font-family: var(--font-mono); font-size: 28px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+    .video-rate-price small { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+    .video-rate-desc { color: var(--text-muted); font-size: 13px; margin: 12px 0 18px; line-height: 1.6; }
+    .video-rate-list { list-style: none; font-size: 13px; }
+    .video-rate-list li { padding: 6px 0; color: var(--text-muted); }
+    .video-rate-list li::before { content: "▸"; color: var(--accent); margin-right: 8px; font-size: 10px; }
+
+    /* === RESPONSIVE ===================================================== */
+    @media (max-width: 960px) {
+      .video-hero-grid, .cut-study-body { grid-template-columns: 1fr; gap: 32px; }
+      .reel-row, .video-rates { grid-template-columns: 1fr 1fr; }
+      .editor-stack { grid-template-columns: repeat(4, 1fr); }
+      .editor-principles { grid-template-columns: 1fr; }
+      .editor-principles .editor-principle { border-right: none; }
+    }
+    @media (max-width: 560px) {
+      .video-hero-meta { grid-template-columns: 1fr; gap: 16px; }
+      .reel-row, .video-rates { grid-template-columns: 1fr; }
+      .editor-stack { grid-template-columns: repeat(3, 1fr); }
+      .nle-track-label { font-size: 9px; padding: 6px 8px; }
+      .nle-track { grid-template-columns: 60px 1fr; }
+      .nle-ruler { grid-template-columns: 60px 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SITE STRIP -->
+<div class="site-strip">
+  <div class="site-strip-inner">
+    <div class="site-strip-brand">
+      <span class="site-strip-mark">S</span>
+      <span>Seighton <small>&middot; multi-discipline operator</small></span>
+    </div>
+    <nav class="site-strip-nav">
+      <a href="index.html" data-page="home">Home</a>
+      <a href="01-seo-specialist.html" data-page="seo">SEO</a>
+      <a href="02-content-marketing.html" data-page="content">Content</a>
+      <a href="03-social-media.html" data-page="social">Social</a>
+      <a href="04-paid-media.html" data-page="paid">Paid</a>
+      <a href="05-email-marketing.html" data-page="email">Email</a>
+      <a href="06-graphic-design.html" data-page="design">Design</a>
+      <a href="07-video-editing.html" data-page="video" class="active">Video</a>
+    </nav>
+    <div class="site-strip-tag">v1 &middot; 2026</div>
+  </div>
+</div>
+
+<!-- TOP NAV -->
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="topnav-brand">
+      <span class="topnav-brand-mark">S</span>
+      <span>Seighton <span style="color: var(--text-muted); font-weight: 400;">/ video editor</span></span>
+    </div>
+    <div class="topnav-links">
+      <a href="#reel">Reel</a>
+      <a href="#cases">Cut studies</a>
+      <a href="#rhythm">Rhythm</a>
+      <a href="#principles">Principles</a>
+      <a href="#rates">Rates</a>
+    </div>
+    <div class="topnav-actions">
+      <button class="btn-anno-toggle" type="button">Hide field notes</button>
+      <a href="#cta" class="btn btn-primary" style="padding: 8px 14px; font-size: 13px;">Book a cut review</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="video-hero">
+  <div class="video-hero-grid">
+    <div>
+      <div class="video-hero-eyebrow">REC &middot; Video Editor &middot; Manila / Remote</div>
+      <h1>Cuts that move the metric, not just the brand library.</h1>
+      <p>Short-form social cuts, paid-ad creative, sales-video edits, and founder-led content. I edit for marketing teams who need the cut to do conversion work, not just look polished. The page below reads like an NLE timeline because that is where the actual work lives.</p>
+
+      <div class="video-hero-meta">
+        <div class="video-hero-meta-item">
+          <div class="v">420<small>+ cuts</small></div>
+          <div class="l">Shipped, 2018–now</div>
+        </div>
+        <div class="video-hero-meta-item">
+          <div class="v">96 hr</div>
+          <div class="l">Median turnaround</div>
+        </div>
+        <div class="video-hero-meta-item">
+          <div class="v">+62%</div>
+          <div class="l">Median hold-rate lift</div>
+        </div>
+      </div>
+
+      <div class="hero-ctas">
+        <a href="#reel" class="btn btn-primary">See the reel</a>
+        <a href="#cta" class="btn btn-secondary">Book a cut review</a>
+      </div>
+    </div>
+
+    <!-- NLE timeline as hero -->
+    <div class="nle">
+      <div class="nle-head">
+        <div><strong>SG_HouseEdit.prproj</strong> &middot; Reel v3.fcpxml</div>
+        <div>1080p &middot; 23.976 fps &middot; <strong>00:01:14:08</strong></div>
+      </div>
+
+      <div class="nle-viewer">
+        <div class="nle-viewer-rec">REC</div>
+        <div class="nle-viewer-tc">01:14:08</div>
+        <div class="nle-viewer-frame">
+          <span>SEIGHTON REEL &middot; 1080P</span>
+        </div>
+      </div>
+
+      <div class="nle-transport">
+        <div><span class="key">J</span><span class="key">K</span><span class="key">L</span> &nbsp;TRANSPORT</div>
+        <div>|&lt;  &lt;&lt;  &gt; &nbsp;PLAY &nbsp;&gt;&gt;  &gt;|</div>
+        <div><span class="key">I</span><span class="key">O</span> &nbsp;IN/OUT</div>
+      </div>
+
+      <div class="nle-ruler">
+        <div></div>
+        <div class="nle-ruler-bar">
+          <span>00:00</span><span>00:15</span><span>00:30</span><span>00:45</span><span>01:00</span><span>01:15</span>
+        </div>
+      </div>
+
+      <div class="nle-tracks">
+        <div class="nle-track">
+          <div class="nle-track-label">V2 <span class="ltype">TXT</span></div>
+          <div class="nle-track-content">
+            <div class="nle-clip nle-clip-t" style="width: 14%; margin-left: 4%;">Hook · 0:00</div>
+            <div class="nle-clip nle-clip-t" style="width: 12%; margin-left: 18%;">CTA · 1:02</div>
+          </div>
+        </div>
+        <div class="nle-track">
+          <div class="nle-track-label">V1 <span class="ltype">VID</span></div>
+          <div class="nle-track-content">
+            <div class="nle-clip nle-clip-v" style="width: 18%;">Cold open</div>
+            <div class="nle-clip nle-clip-v2" style="width: 22%;">B-roll · product</div>
+            <div class="nle-clip nle-clip-v" style="width: 24%;">Founder VO</div>
+            <div class="nle-clip nle-clip-v2" style="width: 16%;">Demo cut</div>
+            <div class="nle-clip nle-clip-v" style="width: 14%;">CTA end</div>
+          </div>
+        </div>
+        <div class="nle-track">
+          <div class="nle-track-label">V0 <span class="ltype">CC</span></div>
+          <div class="nle-track-content">
+            <div class="nle-clip nle-clip-c" style="width: 96%; margin: 0 2%;">Color: house LUT · indigo wash · -2 shadow lift · +5 mid contrast</div>
+          </div>
+        </div>
+        <div class="nle-track">
+          <div class="nle-track-label">A1 <span class="ltype">VO</span></div>
+          <div class="nle-track-content">
+            <div class="nle-clip nle-clip-a" style="width: 22%; margin-left: 18%;">VO_take03_clean.wav</div>
+            <div class="nle-clip nle-clip-a" style="width: 26%; margin-left: 4%;">VO_take07_pickup.wav</div>
+          </div>
+        </div>
+        <div class="nle-track">
+          <div class="nle-track-label">A2 <span class="ltype">MUS</span></div>
+          <div class="nle-track-content">
+            <div class="nle-clip nle-clip-a2" style="width: 94%; margin: 0 3%;">bed_lowend_loop.wav · -12dB · ducked under VO</div>
+          </div>
+        </div>
+        <div class="nle-playhead" style="left: calc(80px + 38%);"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     1. REEL (six selected cuts)
+     ============================================================ -->
+<section class="video-section" id="reel" style="background: var(--surface);">
+  <div class="video-section-inner">
+    <div class="video-section-num">01 / Reel</div>
+    <h2>Six cuts that did the job they were briefed to do.</h2>
+    <p class="lead" style="max-width: 720px;">A reel that argues for itself with measurement, not just polish. Each card carries the brief and the result. Click through for the full breakdown in the cut studies below.</p>
+
+    <div class="reel-row">
+      <div class="reel-card">
+        <div class="reel-thumb reel-thumb-1">
+          <div class="reel-thumb-overlay"></div>
+          <div class="reel-thumb-tag">SaaS · paid</div>
+          <div class="reel-thumb-play"></div>
+          <div class="reel-thumb-tc">00:18</div>
+        </div>
+        <div class="reel-body">
+          <div class="reel-tag">B2B SaaS &middot; LinkedIn ad</div>
+          <div class="reel-title">"We deleted three dashboards. Revenue grew."</div>
+          <p class="reel-desc">Founder-led 18s cut from a 35-min Zoom recording. Hooked on a contrarian claim; closed on a quiet CTA. Outperformed the previous 6 paid cuts in CPL by 41%.</p>
+        </div>
+      </div>
+
+      <div class="reel-card">
+        <div class="reel-thumb reel-thumb-2">
+          <div class="reel-thumb-overlay"></div>
+          <div class="reel-thumb-tag">DTC · TikTok</div>
+          <div class="reel-thumb-play"></div>
+          <div class="reel-thumb-tc">00:22</div>
+        </div>
+        <div class="reel-body">
+          <div class="reel-tag">DTC apparel &middot; TikTok organic</div>
+          <div class="reel-title">"The refill we shipped wrong on purpose"</div>
+          <p class="reel-desc">22s vertical cut on a packaging mistake the brand admitted to. Won a 4.1M-view organic moment off honesty positioning. Cut by hand from raw warehouse footage; no animations.</p>
+        </div>
+      </div>
+
+      <div class="reel-card">
+        <div class="reel-thumb reel-thumb-3">
+          <div class="reel-thumb-overlay"></div>
+          <div class="reel-thumb-tag">Marketplace · sales</div>
+          <div class="reel-thumb-play"></div>
+          <div class="reel-thumb-tc">01:42</div>
+        </div>
+        <div class="reel-body">
+          <div class="reel-tag">Marketplace &middot; sales-room cut</div>
+          <div class="reel-title">The 102-second close.</div>
+          <p class="reel-desc">A sales-cycle deck rebuilt as a 102s video the AE sends instead of a follow-up email. Reply rate on stuck deals went from 11% to 38% over two quarters.</p>
+        </div>
+      </div>
+
+      <div class="reel-card">
+        <div class="reel-thumb reel-thumb-4">
+          <div class="reel-thumb-overlay"></div>
+          <div class="reel-thumb-tag">SaaS · onboarding</div>
+          <div class="reel-thumb-play"></div>
+          <div class="reel-thumb-tc">03:11</div>
+        </div>
+        <div class="reel-body">
+          <div class="reel-tag">B2B SaaS &middot; onboarding video</div>
+          <div class="reel-title">Day-zero walkthrough, ungilded.</div>
+          <p class="reel-desc">3:11 walkthrough deliberately produced to look like a Loom, not a Vimeo. Tested 23% better than the polished version. Activation rate on the cohort that watched it: +14 points.</p>
+        </div>
+      </div>
+
+      <div class="reel-card">
+        <div class="reel-thumb reel-thumb-5">
+          <div class="reel-thumb-overlay"></div>
+          <div class="reel-thumb-tag">YouTube · podcast cut</div>
+          <div class="reel-thumb-play"></div>
+          <div class="reel-thumb-tc">07:32</div>
+        </div>
+        <div class="reel-body">
+          <div class="reel-tag">Founder podcast &middot; YT clip</div>
+          <div class="reel-title">"The part where the investor walked out."</div>
+          <p class="reel-desc">7:32 cut from a 78-min founder interview. One narrative throughline, three b-roll cutaways, no chyrons. The single clip became the founder's most-replayed media moment of the year.</p>
+        </div>
+      </div>
+
+      <div class="reel-card">
+        <div class="reel-thumb reel-thumb-6">
+          <div class="reel-thumb-overlay"></div>
+          <div class="reel-thumb-tag">Event recap</div>
+          <div class="reel-thumb-play"></div>
+          <div class="reel-thumb-tc">00:58</div>
+        </div>
+        <div class="reel-body">
+          <div class="reel-tag">SaaS &middot; conference recap</div>
+          <div class="reel-title">58s of a three-day event, edited the day it ended.</div>
+          <p class="reel-desc">Same-day turnaround. Cut from event footage shot by the in-house team. Used in the next week's paid set and a sales-followup email. ROI of recap content compounds when shipped within 48 hours.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="field-note">
+      <span class="field-note-label">What "good" looks like</span>
+      The reel is not the work; the reel is a sample of the work. The actual work is volume and rhythm: 8 to 14 cuts per month per active retainer, every one tied to a measurable goal, every one teardown-reviewed on Friday. The flashy edit is easy. The compounding cadence is the product.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     2. CUT STUDIES
+     ============================================================ -->
+<section class="video-section" id="cases">
+  <div class="video-section-inner">
+    <div class="video-section-num">02 / Cut studies</div>
+    <h2>Three cuts, broken down beat by beat.</h2>
+    <p class="lead" style="max-width: 720px;">Same format the client gets in their Friday teardown: the brief, the edit decisions, the beatmap, the result. The beatmap is the part most editors skip in their portfolios. It is the actually-useful part.</p>
+
+    <!-- CUT 1 -->
+    <div class="cut-study" style="margin-top: 40px;">
+      <div class="cut-study-head">
+        <div>
+          <div class="cut-study-tag">B2B SaaS &middot; LinkedIn ad &middot; 18s</div>
+          <div class="cut-study-title">"We deleted three dashboards. Revenue grew."</div>
+        </div>
+        <div class="cut-study-meter">
+          <div class="cut-study-meter-v">-41%</div>
+          <div class="cut-study-meter-l">CPL vs prior set</div>
+        </div>
+      </div>
+      <div class="cut-study-body">
+        <div>
+          <h4>The brief</h4>
+          <p>Founder-led ad to push a contrarian thought-leadership angle (cut back on metrics, ship features instead). The previous 6 cuts had been over-polished and underperforming. The angle was right; the execution was wrong.</p>
+          <h4>The cut decisions</h4>
+          <p>Pulled the entire 35-min Zoom recording, found the 18 seconds where the founder said the contrarian line conversationally. No music, no chyrons, no zoom-ins. Single static caption on the hook. Hard cut to a black slate with the CTA at 16s. Total motion graphics: zero. Production look: deliberately a Zoom recording.</p>
+          <h4>Why it worked</h4>
+          <p>The previous polish was reading as agency-produced and was being algorithmically and humanly skipped. The under-produced cut signalled authenticity to both the LinkedIn algorithm and the human scrolling the feed. The CPL change was the algorithm catching up to the human change.</p>
+        </div>
+        <div>
+          <div class="beatmap">
+            <div class="beatmap-head">
+              <div>BEATMAP &middot; 00:00 → 00:18</div>
+              <div>LINEAR</div>
+            </div>
+            <div class="beatmap-row">
+              <div class="beatmap-tc">00:00</div>
+              <div class="beatmap-bar" style="width: 18%;"><span>Hook</span></div>
+            </div>
+            <div class="beatmap-row">
+              <div class="beatmap-tc">00:03</div>
+              <div class="beatmap-bar beatmap-bar-2" style="width: 65%;"><span>Founder VO &middot; contrarian claim</span></div>
+            </div>
+            <div class="beatmap-row">
+              <div class="beatmap-tc">00:14</div>
+              <div class="beatmap-bar beatmap-bar-3" style="width: 11%;"><span>Hard cut</span></div>
+            </div>
+            <div class="beatmap-row">
+              <div class="beatmap-tc">00:16</div>
+              <div class="beatmap-bar beatmap-bar-4" style="width: 15%;"><span>CTA slate</span></div>
+            </div>
+            <div class="beatmap-foot">
+              <div>Cuts: <strong>3</strong></div>
+              <div>Cuts/sec: <strong>0.17</strong></div>
+              <div>Music: <strong>None</strong></div>
+            </div>
+          </div>
+          <div class="field-note" style="margin-top: 18px;">
+            <span class="field-note-label">Why the beatmap</span>
+            Clients who do not edit cannot read FCPXML. The beatmap is the translation layer: it lets the founder see the decisions visually and either approve them or push back on them in language we both understand.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUT 2 -->
+    <div class="cut-study">
+      <div class="cut-study-head">
+        <div>
+          <div class="cut-study-tag">Marketplace &middot; sales-room cut &middot; 102s</div>
+          <div class="cut-study-title">The 102-second close.</div>
+        </div>
+        <div class="cut-study-meter">
+          <div class="cut-study-meter-v">11% → 38%</div>
+          <div class="cut-study-meter-l">Reply rate on stuck deals</div>
+        </div>
+      </div>
+      <div class="cut-study-body">
+        <div>
+          <h4>The brief</h4>
+          <p>AEs were sitting on stuck mid-funnel deals. Email follow-ups were not getting opens. The proposal we made: replace the follow-up email with a 102-second video the AE could personalize the first 8 seconds of, then attach the same evergreen close.</p>
+          <h4>The cut decisions</h4>
+          <p>Two-act structure. Act 1 (0:00–0:42): one customer's actual numbers, told quietly, no swooshes. Act 2 (0:43–01:42): the 5-step path to those numbers, shown as a sequence of cards with the AE's voice underneath. 6-second silent CTA card at the end with a calendar link in the description.</p>
+          <h4>Why it worked</h4>
+          <p>The follow-up email had been competing with 40 other emails in the buyer's inbox. The 102-second video competed with nothing because no other vendor was sending one. The reply-rate jump was not about the content; it was about the format being unexpected. The format stops being unexpected eventually. Watch for that and move first.</p>
+        </div>
+        <div>
+          <div class="beatmap">
+            <div class="beatmap-head">
+              <div>BEATMAP &middot; 00:00 → 01:42</div>
+              <div>TWO-ACT</div>
+            </div>
+            <div class="beatmap-row">
+              <div class="beatmap-tc">00:00</div>
+              <div class="beatmap-bar beatmap-bar-5" style="width: 8%;"><span>AE intro · personalized</span></div>
+            </div>
+            <div class="beatmap-row">
+              <div class="beatmap-tc">00:08</div>
+              <div class="beatmap-bar" style="width: 35%;"><span>Act 1 · the customer's numbers</span></div>
+            </div>
+            <div class="beatmap-row">
+              <div class="beatmap-tc">00:43</div>
+              <div class="beatmap-bar beatmap-bar-2" style="width: 52%;"><span>Act 2 · the 5-step path</span></div>
+            </div>
+            <div class="beatmap-row">
+              <div class="beatmap-tc">01:35</div>
+              <div class="beatmap-bar beatmap-bar-4" style="width: 5%;"><span>CTA</span></div>
+            </div>
+            <div class="beatmap-foot">
+              <div>Cuts: <strong>14</strong></div>
+              <div>Music: <strong>Bed under Act 2</strong></div>
+              <div>VO: <strong>AE-recorded</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUT 3 -->
+    <div class="cut-study">
+      <div class="cut-study-head">
+        <div>
+          <div class="cut-study-tag">Founder podcast &middot; YouTube clip &middot; 7:32</div>
+          <div class="cut-study-title">"The part where the investor walked out."</div>
+        </div>
+        <div class="cut-study-meter">
+          <div class="cut-study-meter-v">2.4M views</div>
+          <div class="cut-study-meter-l">Year-of-clip total</div>
+        </div>
+      </div>
+      <div class="cut-study-body">
+        <div>
+          <h4>The brief</h4>
+          <p>Founder shoots a weekly podcast. The 78-min raw recordings get 4-figure views. The challenge: find the 7-12-minute clip in each episode that earns the algorithm's attention and edit it to stand alone outside the full episode.</p>
+          <h4>The cut decisions</h4>
+          <p>Found the single narrative arc: a story about an investor walking out of a pitch meeting. Removed everything before and after. Added three short b-roll cutaways (a calendar, an inbox, a city street) to compress two minutes of context into 20 seconds. No chyrons. No music. Single hard cut at the punchline.</p>
+          <h4>Why it worked</h4>
+          <p>Storytelling integrity. The clip works because it is a complete story, not because it is from a podcast. The algorithm rewards complete stories regardless of source format. Most podcast clips fail because they are extracted, not edited. The edit is the work.</p>
+        </div>
+        <div>
+          <div class="beatmap">
+            <div class="beatmap-head">
+              <div>BEATMAP &middot; 00:00 → 07:32</div>
+              <div>ONE NARRATIVE ARC</div>
+            </div>
+            <div class="beatmap-row">
+              <div class="beatmap-tc">00:00</div>
+              <div class="beatmap-bar beatmap-bar-3" style="width: 8%;"><span>Cold open · the line</span></div>
+            </div>
+            <div class="beatmap-row">
+              <div class="beatmap-tc">00:35</div>
+              <div class="beatmap-bar beatmap-bar-5" style="width: 22%;"><span>Setup · who, what, where</span></div>
+            </div>
+            <div class="beatmap-row">
+              <div class="beatmap-tc">02:10</div>
+              <div class="beatmap-bar" style="width: 38%;"><span>Conflict · the meeting</span></div>
+            </div>
+            <div class="beatmap-row">
+              <div class="beatmap-tc">05:30</div>
+              <div class="beatmap-bar beatmap-bar-2" style="width: 22%;"><span>Resolution · what came after</span></div>
+            </div>
+            <div class="beatmap-row">
+              <div class="beatmap-tc">07:25</div>
+              <div class="beatmap-bar beatmap-bar-4" style="width: 4%;"><span>Beat</span></div>
+            </div>
+            <div class="beatmap-foot">
+              <div>Cuts: <strong>22</strong></div>
+              <div>B-roll: <strong>3</strong></div>
+              <div>Chyrons: <strong>None</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="field-note">
+      <span class="field-note-label">From the engagement</span>
+      The third cut took six hours. The story took five years to live. The job of the editor is mostly to find the story that already exists in the footage and to remove everything else. Most amateur editing problems are addition problems pretending to be subtraction problems.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     3. WEEKLY RHYTHM
+     ============================================================ -->
+<section class="video-section" id="rhythm" style="background: var(--surface);">
+  <div class="video-section-inner">
+    <div class="video-section-num">03 / Rhythm</div>
+    <h2>How a video retainer actually runs, Monday to Friday.</h2>
+    <p class="lead" style="max-width: 720px;">The output volume only works because the cadence is fixed. The cadence below runs every week for the life of the engagement. Twenty-four cuts per six months falls out of it, not the other way around.</p>
+
+    <div class="os-frame" style="margin-top: 40px;">
+      <div class="os-frame-grid">
+        <div>
+          <h3>One loop, five days, named outputs.</h3>
+          <p>The loop replaces the brief-design-edit-review-revise sequence that most agencies run. In the loop, every day has a singular output. There is no "still working on it" status. There is the output, or there is not. The constraint is what makes the volume sustainable.</p>
+          <div class="field-note">
+            <span class="field-note-label">What clients say after week 4</span>
+            "I have never had a video deliverable land on a Thursday before." The cadence does most of the work. Skill is upstream of cadence, but cadence is upstream of compounding.
+          </div>
+        </div>
+        <div class="os-loop">
+          <div class="os-loop-step">
+            <span class="os-loop-step-num">1</span>
+            <span class="os-loop-step-label">Mon &middot; Brief + footage lock</span>
+            <span class="os-loop-step-out">Brief doc</span>
+          </div>
+          <div class="os-loop-step">
+            <span class="os-loop-step-num">2</span>
+            <span class="os-loop-step-label">Tue &middot; Rough cut + beatmap</span>
+            <span class="os-loop-step-out">v1 + beatmap</span>
+          </div>
+          <div class="os-loop-step">
+            <span class="os-loop-step-num">3</span>
+            <span class="os-loop-step-label">Wed &middot; Pickup feedback round</span>
+            <span class="os-loop-step-out">Asynced Loom</span>
+          </div>
+          <div class="os-loop-step">
+            <span class="os-loop-step-num">4</span>
+            <span class="os-loop-step-label">Thu &middot; Picture lock + colour + audio</span>
+            <span class="os-loop-step-out">v2 final</span>
+          </div>
+          <div class="os-loop-step">
+            <span class="os-loop-step-num">5</span>
+            <span class="os-loop-step-label">Fri &middot; Live + teardown</span>
+            <span class="os-loop-step-out">Tracking + notes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     4. EDITOR PRINCIPLES
+     ============================================================ -->
+<section class="video-section" id="principles">
+  <div class="video-section-inner">
+    <div class="video-section-num">04 / Principles</div>
+    <h2>Four edits I default to, even when the brief asks for the opposite.</h2>
+    <p class="lead" style="max-width: 720px;">These are the defaults. Briefs override them on case-by-case basis, but only with a stated reason. Defaults are how a small head ships large volume.</p>
+
+    <div class="editor-principles">
+      <div class="editor-principle">
+        <div class="editor-principle-num">Default 01</div>
+        <h3>Cut the first three seconds out.</h3>
+        <p>Almost every founder-shot or in-house clip starts three seconds before the actual moment begins. The first thing I do on any footage import is delete the first three seconds. The story almost always starts on the fourth. Tightening the head is more important than tightening the body.</p>
+      </div>
+
+      <div class="editor-principle">
+        <div class="editor-principle-num">Default 02</div>
+        <h3>No motion graphics unless the motion is the message.</h3>
+        <p>The default is no swooshes, no animated subtitles, no logo bumpers, no kinetic typography. Motion costs viewer attention and almost never returns it. Used only when the motion itself carries narrative weight (a number ticking, a process unfolding, a comparison animating).</p>
+      </div>
+
+      <div class="editor-principle">
+        <div class="editor-principle-num">Default 03</div>
+        <h3>Authentic production look beats polished production look.</h3>
+        <p>Across both LinkedIn and TikTok, lower-production cuts now outperform high-production cuts on the same content, by a wide margin. The reason is signalling: human-recorded video reads as honest, agency-produced video reads as a sales pitch. The default is to preserve the raw look, not to fix it.</p>
+      </div>
+
+      <div class="editor-principle">
+        <div class="editor-principle-num">Default 04</div>
+        <h3>One cut, one story.</h3>
+        <p>If a single cut needs two narrative arcs to land, it should be two cuts. Most "this didn't work" footage is footage that tried to carry three messages and earned none of them. The discipline is to pick the arc that compounds the most and let the other two go.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     5. STACK
+     ============================================================ -->
+<section class="video-section" id="stack" style="background: var(--surface);">
+  <div class="video-section-inner">
+    <div class="video-section-num">05 / Stack</div>
+    <h2>The tools, with what each does in my workflow.</h2>
+
+    <div class="editor-stack">
+      <div class="editor-stack-cell">
+        <div class="badge">Pr</div>
+        <div class="nm">Premiere</div>
+        <div class="use">Primary NLE</div>
+      </div>
+      <div class="editor-stack-cell">
+        <div class="badge">DV</div>
+        <div class="nm">DaVinci</div>
+        <div class="use">Color · finish</div>
+      </div>
+      <div class="editor-stack-cell">
+        <div class="badge">Ae</div>
+        <div class="nm">After Effects</div>
+        <div class="use">Earned motion</div>
+      </div>
+      <div class="editor-stack-cell">
+        <div class="badge">Au</div>
+        <div class="nm">Audition</div>
+        <div class="use">VO clean</div>
+      </div>
+      <div class="editor-stack-cell">
+        <div class="badge">CC</div>
+        <div class="nm">CapCut</div>
+        <div class="use">Speed sub</div>
+      </div>
+      <div class="editor-stack-cell">
+        <div class="badge">Dr</div>
+        <div class="nm">Descript</div>
+        <div class="use">Text-edit cuts</div>
+      </div>
+      <div class="editor-stack-cell">
+        <div class="badge">Fr</div>
+        <div class="nm">Frame.io</div>
+        <div class="use">Review</div>
+      </div>
+      <div class="editor-stack-cell">
+        <div class="badge">Lm</div>
+        <div class="nm">Loom</div>
+        <div class="use">Async notes</div>
+      </div>
+      <div class="editor-stack-cell">
+        <div class="badge">Fg</div>
+        <div class="nm">Figma</div>
+        <div class="use">Storyboards</div>
+      </div>
+      <div class="editor-stack-cell">
+        <div class="badge">Nt</div>
+        <div class="nm">Notion</div>
+        <div class="use">Briefs + log</div>
+      </div>
+      <div class="editor-stack-cell">
+        <div class="badge">Bk</div>
+        <div class="nm">Backblaze</div>
+        <div class="use">Footage archive</div>
+      </div>
+      <div class="editor-stack-cell">
+        <div class="badge">Cl</div>
+        <div class="nm">Claude</div>
+        <div class="use">Cut notes</div>
+      </div>
+      <div class="editor-stack-cell">
+        <div class="badge">Ot</div>
+        <div class="nm">Otter</div>
+        <div class="use">Transcript</div>
+      </div>
+      <div class="editor-stack-cell">
+        <div class="badge">Ar</div>
+        <div class="nm">Artlist</div>
+        <div class="use">Music</div>
+      </div>
+      <div class="editor-stack-cell">
+        <div class="badge">Sf</div>
+        <div class="nm">Soundly</div>
+        <div class="use">SFX library</div>
+      </div>
+      <div class="editor-stack-cell">
+        <div class="badge">Wb</div>
+        <div class="nm">Wistia</div>
+        <div class="use">Host + track</div>
+      </div>
+    </div>
+
+    <div class="field-note">
+      <span class="field-note-label">Why two NLEs</span>
+      Premiere for fast turnaround social cuts and ad creative. DaVinci Resolve for anything that needs serious color work or finishing. Switching is fast; the muscle memory pays for itself by the second project per week.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     6. RATES
+     ============================================================ -->
+<section class="video-section" id="rates">
+  <div class="video-section-inner">
+    <div class="video-section-num">06 / Rates</div>
+    <h2>Three ways to engage video, ranked by volume.</h2>
+    <p class="lead" style="max-width: 720px;">The integrated retainer (all seven disciplines, one head) is on the <a href="index.html#engage" style="color: var(--accent); text-decoration: underline;">home page</a>. The video-only rates below are for teams that have everything else covered.</p>
+
+    <div class="video-rates">
+      <div class="video-rate">
+        <div class="video-rate-name">Per cut</div>
+        <h3>One-off edit</h3>
+        <div class="video-rate-price">Single edit <small>4-7 day turnaround</small></div>
+        <p class="video-rate-desc">Single deliverable, fixed scope. Good for sales videos, conference recaps, founder set-pieces.</p>
+        <ul class="video-rate-list">
+          <li>4-7 day turnaround</li>
+          <li>Up to 2 revision passes</li>
+          <li>Master + 3 platform aspect ratios</li>
+          <li>50% upfront, 50% on delivery</li>
+        </ul>
+      </div>
+      <div class="video-rate featured">
+        <div class="video-rate-name">Retainer</div>
+        <h3>Weekly cadence</h3>
+        <div class="video-rate-price">Weekly rhythm <small>8-14 cuts / month</small></div>
+        <p class="video-rate-desc">8-14 cuts per month inside the weekly Mon-Fri rhythm. Built for marketing teams shipping at compounding pace.</p>
+        <ul class="video-rate-list">
+          <li>Mon brief → Thu live every week</li>
+          <li>Footage management included</li>
+          <li>Friday teardown + next-week brief</li>
+          <li>3-month minimum, month-to-month after</li>
+        </ul>
+      </div>
+      <div class="video-rate">
+        <div class="video-rate-name">Sprint</div>
+        <h3>Campaign or launch</h3>
+        <div class="video-rate-price">Campaign sprint <small>~20-40 deliverables</small></div>
+        <p class="video-rate-desc">Fixed campaign window with a full asset slate: hero film, social cuts, paid set, sales follow-up.</p>
+        <ul class="video-rate-list">
+          <li>4-8 week window</li>
+          <li>~20-40 deliverables</li>
+          <li>Includes storyboarding + brief</li>
+          <li>50% upfront, 50% on launch</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     7. FAQ
+     ============================================================ -->
+<section class="video-section" id="faq" style="background: var(--surface);">
+  <div class="video-section-inner">
+    <div class="video-section-num">07 / FAQ</div>
+    <h2>Questions video clients ask before the first cut.</h2>
+
+    <div style="max-width: 820px; margin-top: 32px;">
+      <div class="faq-item">
+        <div class="faq-q">Do you shoot, or only edit?</div>
+        <div class="faq-a">Edit. The retainer model works because the editing skill compounds across cuts. Shooting is a separate capability with separate gear and a different rhythm. Most clients I work with shoot in-house (founder iPhone, in-office camera, Zoom recordings) or hire a local DP for occasional set-pieces. I do not bill for shoot days.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What footage formats can you work with?</div>
+        <div class="faq-a">All of them. iPhone vertical, Zoom recordings, ProRes from a cinema cam, GoPro from an event, screen recordings from Loom. Most of the best-performing cuts in my reel started life as iPhone footage. The cut decisions matter more than the capture spec.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How do you handle the volume on a retainer? 10 cuts a month sounds like a lot.</div>
+        <div class="faq-a">It is, if every cut is started from scratch. The retainer model relies on a footage library that compounds and an established voice/look that does not require re-decision every Monday. By month three, the rhythm is muscle memory and the per-cut cost in hours is roughly half what it was in month one. Volume is a function of cadence, not effort.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Are the metrics on this page real?</div>
+        <div class="faq-a">Yes, from real engagements. Client names removed because video performance is generally something teams prefer to keep quiet from competitors. References on a 30-minute intro call.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do you do animation / 3D / VFX?</div>
+        <div class="faq-a">Light motion graphics in After Effects when the motion is the message (see principle 02). I do not do character animation, 3D modeling, or VFX-heavy work. If the brief needs those, I help scope the right specialist and stay in the producer chair.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     8. FINAL CTA
+     ============================================================ -->
+<section class="video-section" id="cta">
+  <div class="video-section-inner">
+    <div class="final-cta">
+      <h2>Cuts that earn the metric. Cadence that compounds.</h2>
+      <p>If your team has the footage and the channels but the cuts are landing late, landing wrong, or just landing inconsistently, the next step is a 30-minute cut review. Bring three recent cuts you wish were better. We will walk through what would change.</p>
+      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <a href="#" class="btn btn-primary">Book a cut review</a>
+        <a href="#" class="btn btn-secondary" style="background: transparent; color: white; border-color: rgba(255,255,255,0.3);">Send a brief</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <strong style="font-family: var(--font-mono); font-size: 14px;">SEIGHTON &middot; VIDEO EDITOR</strong>
+      <p class="mt-16">Short-form social, paid creative, sales videos, founder-led content. Inside the multi-discipline retainer or as a video-only engagement.</p>
+    </div>
+    <div>
+      <h4>Work</h4>
+      <ul>
+        <li><a href="#reel">Reel</a></li>
+        <li><a href="#cases">Cut studies</a></li>
+        <li><a href="#rhythm">Rhythm</a></li>
+        <li><a href="#principles">Principles</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="#">YouTube</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Email</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Operator</h4>
+      <ul>
+        <li>v1 &middot; 2026</li>
+        <li>4-client cap</li>
+        <li>PHT timezone</li>
+        <li><a href="index.html">All disciplines &rarr;</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/toggle.js"></script>
+</body>
+</html>

@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en" data-discipline="content">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editorial Strategist, Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/wireframe.css">
+  <style>
+    /* ===== CONTENT: magazine/editorial aesthetic ====================== */
+    body { background: #fcfaf6; color: #1a1814; }
+    :root {
+      --paper: #fcfaf6;
+      --paper-alt: #f6f1e8;
+      --ink: #1a1814;
+      --ink-soft: #5a544a;
+      --rule: #d8d2c4;
+    }
+    .topnav { background: rgba(252, 250, 246, 0.95); border-bottom-color: var(--rule); }
+
+    /* Typography overrides */
+    .serif { font-family: "Source Serif 4", Georgia, serif; }
+    .ed-hero h1, .ed-section h2, .ed-piece-title, .ed-feature-headline { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; letter-spacing: -0.01em; }
+    .smallcaps { font-family: "Source Serif 4", Georgia, serif; font-variant-caps: all-small-caps; letter-spacing: 0.08em; font-weight: 600; }
+
+    /* Hero */
+    .ed-hero { padding: 96px 24px 64px; border-bottom: 1px solid var(--rule); }
+    .ed-hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 80px; max-width: var(--max-width); margin: 0 auto; align-items: start; }
+    .ed-hero-issue { font-family: var(--font-mono); font-size: 11px; color: var(--ink-soft); letter-spacing: 0.12em; text-transform: uppercase; padding-bottom: 16px; border-bottom: 2px solid var(--ink); display: inline-block; }
+    .ed-hero h1 { font-size: clamp(40px, 4.4vw, 58px); line-height: 1.1; margin: 24px 0 24px; max-width: 720px; }
+    .ed-hero-lede { font-family: "Source Serif 4", Georgia, serif; font-size: 21px; line-height: 1.55; color: var(--ink); max-width: 600px; }
+    .ed-hero-lede::first-letter { font-family: "Source Serif 4", Georgia, serif; font-size: 72px; line-height: 0.85; float: left; padding: 4px 12px 0 0; font-weight: 600; color: var(--accent); }
+    .ed-hero-byline { font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); margin-top: 32px; padding-top: 18px; border-top: 1px dashed var(--rule); }
+    .ed-hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+    .ed-stat-card { padding: 16px 0; border-top: 1px solid var(--ink); }
+    .ed-stat-num { font-family: "Source Serif 4", Georgia, serif; font-size: 36px; font-weight: 700; line-height: 1; color: var(--ink); }
+    .ed-stat-label { font-size: 12px; color: var(--ink-soft); margin-top: 6px; line-height: 1.4; max-width: 130px; }
+
+    /* Hero right: magazine spread mock */
+    .magazine-spread { background: var(--paper); border: 1px solid var(--rule); padding: 32px 30px; box-shadow: 0 8px 24px rgba(0,0,0,0.04), 0 2px 8px rgba(0,0,0,0.04); position: relative; }
+    .magazine-spread::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--rule); }
+    .magazine-spread-header { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; color: var(--ink-soft); text-transform: uppercase; padding-bottom: 14px; border-bottom: 1px solid var(--ink); display: flex; justify-content: space-between; }
+    .magazine-spread-headline { font-family: "Source Serif 4", Georgia, serif; font-size: 26px; font-weight: 700; line-height: 1.15; margin: 16px 0 12px; max-width: 90%; }
+    .magazine-spread-dek { font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-size: 15px; color: var(--ink-soft); line-height: 1.45; max-width: 95%; }
+    .magazine-spread-body { font-family: "Source Serif 4", Georgia, serif; font-size: 14px; line-height: 1.6; color: var(--ink); margin-top: 18px; column-count: 2; column-gap: 24px; column-rule: 1px solid var(--rule); }
+    .magazine-spread-body p { margin-bottom: 10px; text-align: justify; hyphens: auto; }
+    .magazine-spread-body p:first-of-type::first-letter { font-size: 38px; line-height: 0.9; float: left; padding-right: 6px; padding-top: 2px; font-weight: 700; }
+
+    /* Section */
+    .ed-section { padding: 96px 24px; }
+    .ed-section-inner { max-width: var(--max-width); margin: 0 auto; }
+    .ed-section-label { display: inline-block; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; color: var(--accent); text-transform: uppercase; padding: 6px 0; border-top: 2px solid var(--accent); border-bottom: 2px solid var(--accent); margin-bottom: 16px; padding-left: 0; padding-right: 0; }
+    .ed-section h2 { font-size: clamp(32px, 3.5vw, 44px); max-width: 820px; margin-bottom: 16px; }
+    .ed-section p.deck { font-family: "Source Serif 4", Georgia, serif; font-size: 19px; font-style: italic; color: var(--ink-soft); max-width: 720px; }
+
+    /* Field notes: magazine pull-quote style */
+    .field-note { font-family: "Source Serif 4", Georgia, serif; border-left: 3px solid var(--accent); padding: 16px 24px; margin: 32px 0; font-size: 18px; font-style: italic; line-height: 1.5; color: var(--ink); max-width: 720px; position: relative; }
+    .field-note-label { display: block; font-family: var(--font-mono); font-style: normal; font-size: 11px; letter-spacing: 0.12em; color: var(--accent); text-transform: uppercase; margin-bottom: 10px; font-weight: 700; }
+    .field-note .attribution { display: block; font-family: var(--font-mono); font-style: normal; font-size: 12px; color: var(--ink-soft); margin-top: 12px; }
+    body.hide-anno .field-note { display: none; }
+
+    /* Featured writing grid */
+    .featured-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; margin-top: 48px; }
+    .feature-card { display: flex; flex-direction: column; }
+    .feature-card-img { aspect-ratio: 5 / 3; background: repeating-linear-gradient(0deg, var(--paper-alt), var(--paper-alt) 14px, #ebe4d4 14px, #ebe4d4 16px); border: 1px solid var(--rule); margin-bottom: 16px; padding: 18px; display: flex; align-items: flex-end; font-family: var(--font-mono); font-size: 11px; color: var(--ink-soft); }
+    .feature-card-meta { font-family: var(--font-mono); font-size: 11px; color: var(--ink-soft); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+    .feature-card-title { font-family: "Source Serif 4", Georgia, serif; font-weight: 700; line-height: 1.2; margin-bottom: 8px; }
+    .feature-card.large .feature-card-title { font-size: 30px; }
+    .feature-card-title { font-size: 19px; }
+    .feature-card-dek { font-family: "Source Serif 4", Georgia, serif; font-size: 15px; color: var(--ink-soft); line-height: 1.5; }
+    .feature-card.large .feature-card-dek { font-size: 16px; line-height: 1.55; }
+
+    .secondary-features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 32px; margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--rule); }
+    .sec-feature { padding: 16px 0; border-top: 1px dashed var(--rule); display: grid; grid-template-columns: 90px 1fr; gap: 18px; align-items: start; }
+    .sec-feature:nth-child(-n+2) { border-top: none; padding-top: 0; }
+    .sec-feature-date { font-family: var(--font-mono); font-size: 11px; color: var(--ink-soft); letter-spacing: 0.06em; }
+    .sec-feature-title { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; font-size: 16px; line-height: 1.3; margin-bottom: 4px; }
+    .sec-feature-pub { font-size: 12px; color: var(--ink-soft); }
+
+    /* Voice formats grid */
+    .voice-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; margin-top: 40px; }
+    .voice-grid-2 { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; margin-top: 24px; }
+
+    .voice-card { background: var(--paper); border: 1px solid var(--rule); padding: 28px; position: relative; }
+    .voice-card-tag { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; color: var(--ink-soft); text-transform: uppercase; padding-bottom: 12px; border-bottom: 1px solid var(--rule); margin-bottom: 16px; display: flex; justify-content: space-between; }
+    .voice-card-tag strong { color: var(--accent); }
+
+    .long-form-excerpt h3 { font-family: "Source Serif 4", Georgia, serif; font-size: 24px; font-weight: 700; line-height: 1.2; margin-bottom: 10px; }
+    .long-form-excerpt .lede { font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-size: 16px; color: var(--ink-soft); margin-bottom: 16px; }
+    .long-form-excerpt p { font-family: "Source Serif 4", Georgia, serif; font-size: 14px; line-height: 1.65; margin-bottom: 10px; color: var(--ink); }
+    .long-form-excerpt p:first-of-type::first-letter { font-family: "Source Serif 4", Georgia, serif; font-size: 42px; line-height: 0.9; float: left; padding: 4px 8px 0 0; font-weight: 700; color: var(--accent); }
+
+    .thread-mock { display: flex; flex-direction: column; gap: 10px; }
+    .thread-post { background: var(--paper-alt); padding: 14px 16px; border-radius: 8px; font-size: 13px; line-height: 1.5; position: relative; }
+    .thread-post::before { content: "1/"; position: absolute; top: 14px; right: 14px; font-family: var(--font-mono); font-size: 11px; color: var(--ink-soft); }
+    .thread-post:nth-child(2)::before { content: "2/"; }
+    .thread-post:nth-child(3)::before { content: "3/"; }
+    .thread-post:nth-child(4)::before { content: "4/"; }
+    .thread-post strong { color: var(--accent); }
+
+    .newsletter-mock { padding: 24px; background: var(--paper); border: 1px solid var(--rule); }
+    .newsletter-mock-masthead { text-align: center; padding-bottom: 16px; border-bottom: 2px solid var(--ink); margin-bottom: 16px; }
+    .newsletter-mock-title { font-family: "Source Serif 4", Georgia, serif; font-size: 24px; font-weight: 700; }
+    .newsletter-mock-sub { font-family: var(--font-mono); font-size: 11px; color: var(--ink-soft); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 6px; }
+    .newsletter-mock h4 { font-family: "Source Serif 4", Georgia, serif; font-size: 17px; font-weight: 700; margin: 14px 0 6px; }
+    .newsletter-mock p { font-family: "Source Serif 4", Georgia, serif; font-size: 13px; line-height: 1.55; color: var(--ink); margin-bottom: 10px; }
+    .newsletter-mock-stats { display: flex; justify-content: space-around; padding: 14px 0 0; margin-top: 12px; border-top: 1px dashed var(--rule); font-family: var(--font-mono); font-size: 11px; color: var(--ink-soft); }
+
+    .ghostwrite-mock { background: white; border: 1px solid var(--rule); padding: 24px; border-radius: 8px; }
+    .ghostwrite-mock-author { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; margin-bottom: 14px; }
+    .ghostwrite-mock-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--accent-soft); }
+    .ghostwrite-mock-name { font-weight: 700; font-size: 14px; }
+    .ghostwrite-mock-title { font-size: 12px; color: var(--ink-soft); }
+    .ghostwrite-mock-body { font-size: 14px; line-height: 1.55; }
+    .ghostwrite-mock-stats { display: flex; gap: 16px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--ink-soft); }
+
+    /* Strategies (editorial frameworks) */
+    .ed-frameworks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin-top: 40px; }
+    .ed-framework { padding: 28px 0 28px 28px; border-left: 2px solid var(--accent); }
+    .ed-framework-num { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 8px; }
+    .ed-framework h3 { font-family: "Source Serif 4", Georgia, serif; font-size: 22px; margin-bottom: 12px; font-weight: 700; }
+    .ed-framework p { color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
+    .ed-framework-visual { font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); background: var(--paper-alt); padding: 16px; margin-top: 16px; line-height: 1.7; }
+
+    /* Editorial calendar visual */
+    .ed-calendar { background: var(--paper); border: 1px solid var(--rule); padding: 28px; margin-top: 40px; }
+    .ed-cal-grid { display: grid; grid-template-columns: 90px repeat(4, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+    .ed-cal-grid > div { background: var(--paper); padding: 14px 12px; }
+    .ed-cal-grid > div.head { background: var(--paper-alt); font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); padding: 10px 12px; }
+    .ed-cal-row-label { font-family: var(--font-mono); font-size: 11px; color: var(--ink-soft); letter-spacing: 0.06em; }
+    .ed-cal-cell { font-family: "Source Serif 4", Georgia, serif; font-size: 13px; line-height: 1.4; }
+    .ed-cal-cell.flagship { background: var(--accent-soft) !important; border-left: 3px solid var(--accent); padding-left: 12px; }
+    .ed-cal-cell .pill-small { font-family: var(--font-mono); font-size: 9px; color: var(--accent); background: var(--paper); padding: 2px 6px; border-radius: 4px; display: inline-block; margin-bottom: 6px; }
+
+    /* Analytics editorial style */
+    .ed-analytics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 40px; }
+    .ed-analytics-card { background: var(--paper); border-top: 1px solid var(--ink); padding: 24px 0 0; }
+    .ed-analytics-header { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--ink-soft); text-transform: uppercase; margin-bottom: 16px; display: flex; justify-content: space-between; }
+    .ed-analytics-card .big-num { font-family: "Source Serif 4", Georgia, serif; font-size: 56px; font-weight: 700; line-height: 1; color: var(--accent); margin: 8px 0; }
+    .ed-analytics-card .big-num small { font-size: 16px; color: var(--ink-soft); font-weight: 400; }
+    .ed-analytics-card .ctx { font-family: "Source Serif 4", Georgia, serif; font-size: 14px; font-style: italic; color: var(--ink-soft); line-height: 1.5; }
+
+    .byline-strip { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--rule); display: flex; flex-wrap: wrap; gap: 6px 16px; font-family: var(--font-mono); font-size: 11px; color: var(--ink-soft); }
+    .byline-strip span { padding: 2px 0; }
+    .byline-strip span::after { content: " · "; color: var(--rule); margin-left: 16px; }
+    .byline-strip span:last-child::after { content: ""; }
+
+    /* Case studies (editorial transformation stories) */
+    .ed-case { padding: 48px 0; border-top: 1px solid var(--ink); }
+    .ed-case:last-child { border-bottom: 1px solid var(--ink); }
+    .ed-case-head { display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: start; margin-bottom: 24px; }
+    .ed-case-tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; color: var(--ink-soft); text-transform: uppercase; padding-top: 6px; }
+    .ed-case-headline { font-family: "Source Serif 4", Georgia, serif; font-size: clamp(24px, 2.6vw, 32px); font-weight: 700; line-height: 1.2; max-width: 720px; }
+    .ed-case-body { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 24px; }
+    .ed-case-body p { font-family: "Source Serif 4", Georgia, serif; font-size: 15px; line-height: 1.7; color: var(--ink); margin-bottom: 14px; }
+    .ed-case-body p strong { color: var(--accent); }
+    .ed-case-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 16px; }
+    .ed-case-metrics > div { padding: 16px 12px; border-left: 1px solid var(--rule); }
+    .ed-case-metrics > div:first-child { border-left: none; padding-left: 0; }
+    .ed-case-metric-num { font-family: "Source Serif 4", Georgia, serif; font-size: 26px; font-weight: 700; color: var(--accent); line-height: 1; }
+    .ed-case-metric-label { font-family: var(--font-mono); font-size: 10px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 6px; }
+
+    /* Reading list */
+    .reading-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 32px; }
+    .reading-col { padding: 0 24px; }
+    .reading-col:first-child { border-right: 1px solid var(--rule); padding-left: 0; }
+    .reading-col:last-child { padding-right: 0; }
+    .reading-col h4 { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 18px; }
+    .reading-item { padding: 12px 0; border-top: 1px dashed var(--rule); display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; }
+    .reading-item:first-of-type { border-top: 1px solid var(--ink); padding-top: 16px; }
+    .reading-item-title { font-family: "Source Serif 4", Georgia, serif; font-size: 16px; font-weight: 600; }
+    .reading-item-meta { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+    .reading-item-date { font-family: var(--font-mono); font-size: 11px; color: var(--ink-soft); }
+
+    /* Engagements (editorial table) */
+    .ed-engage-table { margin-top: 40px; border-top: 2px solid var(--ink); }
+    .ed-engage-row { display: grid; grid-template-columns: 1.4fr 1.6fr 180px 110px; gap: 32px; padding: 28px 0; border-bottom: 1px solid var(--rule); align-items: start; }
+    .ed-engage-name { font-family: "Source Serif 4", Georgia, serif; font-size: 22px; font-weight: 700; }
+    .ed-engage-name small { display: block; font-family: var(--font-mono); font-size: 11px; font-weight: 400; color: var(--ink-soft); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .ed-engage-desc { font-family: "Source Serif 4", Georgia, serif; font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
+    .ed-engage-price { font-family: "Source Serif 4", Georgia, serif; font-size: 20px; font-weight: 700; color: var(--accent); }
+    .ed-engage-price small { display: block; font-family: var(--font-mono); font-size: 11px; color: var(--ink-soft); font-weight: 400; margin-top: 4px; }
+
+    @media (max-width: 960px) {
+      .ed-hero-grid, .featured-grid, .voice-grid, .voice-grid-2, .ed-frameworks, .ed-analytics-grid, .ed-case-head, .ed-case-body, .reading-list, .ed-engage-row { grid-template-columns: 1fr; }
+      .ed-hero-stats { grid-template-columns: 1fr 1fr 1fr; }
+      .magazine-spread-body { column-count: 1; }
+      .ed-cal-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-discipline="content">
+
+
+<div class="site-strip">
+  <div class="site-strip-inner">
+    <div class="site-strip-brand">
+      <span class="site-strip-mark">S</span>
+      <span>Seighton <small>&middot; multi-discipline operator</small></span>
+    </div>
+    <nav class="site-strip-nav">
+      <a href="index.html" data-page="home">Home</a>
+      <a href="01-seo-specialist.html" data-page="seo">SEO</a>
+      <a href="02-content-marketing.html" data-page="content" class="active">Content</a>
+      <a href="03-social-media.html" data-page="social">Social</a>
+      <a href="04-paid-media.html" data-page="paid">Paid</a>
+      <a href="05-email-marketing.html" data-page="email">Email</a>
+      <a href="06-graphic-design.html" data-page="design">Design</a>
+      <a href="07-video-editing.html" data-page="video">Video</a>
+    </nav>
+    <div class="site-strip-tag">v1 &middot; 2026</div>
+  </div>
+</div>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="topnav-brand">
+      <span class="topnav-brand-mark">S</span>
+      <span style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 700;">Seighton <span style="color: var(--ink-soft); font-weight: 400; font-style: italic;">/ editorial strategist</span></span>
+    </div>
+    <div class="topnav-links">
+      <a href="#featured">Featured</a>
+      <a href="#voice">Voice</a>
+      <a href="#strategies">Strategies</a>
+      <a href="#analytics">Numbers</a>
+      <a href="#engagements">Engagements</a>
+    </div>
+    <div class="topnav-actions">
+      <button class="btn-anno-toggle" type="button">Hide marginalia</button>
+      <a href="#cta" class="btn btn-primary" style="padding: 8px 14px; font-size: 13px; background: var(--accent);">Schedule a call</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO — magazine masthead
+     ============================================================ -->
+<section class="ed-hero">
+  <div class="ed-hero-grid">
+    <div>
+      <span class="ed-hero-issue">Vol. III · Issue 04 · 2026 · Editorial for B2B founders</span>
+      <h1>I build editorial programs that turn founder POV into category leadership.</h1>
+      <p class="ed-hero-lede">For founders and CMOs who know their company has a sharper point of view than the website reflects, and have stopped trying to build the content engine in-house because hiring a junior writer hasn't worked. I run the editorial program as if it were a publication, not a blog. Cadence is a product. Voice is a contract. The work compounds.</p>
+      <p class="ed-hero-byline">By Seighton &middot; Independent editor, ex-Series B in-house &middot; Eight years &middot; Currently taking one engagement for Q3</p>
+
+      <div class="ed-hero-stats">
+        <div class="ed-stat-card">
+          <div class="ed-stat-num">300<span style="color: var(--accent);">+</span></div>
+          <div class="ed-stat-label">Pieces shipped under a client byline since 2018</div>
+        </div>
+        <div class="ed-stat-card">
+          <div class="ed-stat-num">8,200</div>
+          <div class="ed-stat-label">Subscribers to my own editorial-strategy newsletter</div>
+        </div>
+        <div class="ed-stat-card">
+          <div class="ed-stat-num">38%</div>
+          <div class="ed-stat-label">Average lift in inbound-from-content for client programs</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Magazine spread mockup -->
+    <div>
+      <div class="magazine-spread">
+        <div class="magazine-spread-header">
+          <span>Search Engine Land · March 2026</span>
+          <span>3,200 words · 14 min read</span>
+        </div>
+        <h2 class="magazine-spread-headline">Why most B2B content programs collapse at month nine, and the editorial systems that survive.</h2>
+        <p class="magazine-spread-dek">A field study of forty editorial programs in venture-backed B2B, and the four patterns that separate the survivors from the casualties.</p>
+        <div class="magazine-spread-body">
+          <p>Most B2B content programs die quietly. There is no funeral. The founder stops asking about the editorial calendar. The marketing lead schedules a "content strategy review" that gets pushed for three quarters. The newsletter goes from weekly to monthly to silent. The blog publishes a final post about a product update and never publishes again. The marketing budget reallocates to paid. Everyone moves on.</p>
+          <p>This is the modal outcome. The interesting question is why some programs survive past month nine and compound for years, while most do not. I have run or audited forty in seven years, and the answer is not what the trade press tells you. It is not about writing better, posting more often, or hiring a brand journalist. The four patterns below are what actually predict survival.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FEATURED WRITING
+     ============================================================ -->
+<section class="ed-section" id="featured">
+  <div class="ed-section-inner">
+    <span class="ed-section-label">01 · Selected work</span>
+    <h2>Recent pieces, mostly ghostwritten.</h2>
+    <p class="deck">A handful of public-facing pieces under client bylines, plus a few signed pieces from my own newsletter. The ghosted majority lives in client workspaces and isn't displayed here.</p>
+
+    <div class="featured-grid">
+      <article class="feature-card large">
+        <div class="feature-card-img">[VISUAL · LEAD ARTWORK]</div>
+        <div class="feature-card-meta">Founder essay · ghostwritten · 4,100 words</div>
+        <h3 class="feature-card-title">The hidden tax on Series B SaaS: why your blog is killing your CAC</h3>
+        <p class="feature-card-dek">A piece that ran under a CTO's byline arguing that misaligned content is worse than no content. Picked up by three category analysts within 30 days and quoted in two competitive teardowns.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-card-img">[VISUAL]</div>
+        <div class="feature-card-meta">Newsletter · own byline · 2,200 words</div>
+        <h3 class="feature-card-title">Why I stopped writing intro paragraphs in 2024</h3>
+        <p class="feature-card-dek">An essay on the death of the SEO-trained opening paragraph and what replaces it in the AI-search era.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-card-img">[VISUAL]</div>
+        <div class="feature-card-meta">Ghostwritten · CEO byline · 1,800 words</div>
+        <h3 class="feature-card-title">The case against fast iteration in B2B content</h3>
+        <p class="feature-card-dek">A contrarian piece arguing that publishing speed has become a false signal of content program health.</p>
+      </article>
+    </div>
+
+    <div class="secondary-features">
+      <div class="sec-feature">
+        <div class="sec-feature-date">2026 / 03</div>
+        <div>
+          <div class="sec-feature-title">"Cadence is a product," a 90-minute talk on editorial operating systems</div>
+          <div class="sec-feature-pub">SaaStr · Recorded keynote · 12,000 views</div>
+        </div>
+      </div>
+      <div class="sec-feature">
+        <div class="sec-feature-date">2025 / 11</div>
+        <div>
+          <div class="sec-feature-title">The 5,000-word audit format I send before every engagement</div>
+          <div class="sec-feature-pub">Self-published · 1,800 downloads in 60 days</div>
+        </div>
+      </div>
+      <div class="sec-feature">
+        <div class="sec-feature-date">2025 / 08</div>
+        <div>
+          <div class="sec-feature-title">Ghostwriting at scale without losing the founder's voice, a working paper</div>
+          <div class="sec-feature-pub">Newsletter feature · 2,400 words</div>
+        </div>
+      </div>
+      <div class="sec-feature">
+        <div class="sec-feature-date">2025 / 06</div>
+        <div>
+          <div class="sec-feature-title">Why category-defining pieces almost always come from the founder's voice</div>
+          <div class="sec-feature-pub">Forbes Council column · 1,200 words</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="field-note">
+      <span class="field-note-label">From the margins</span>
+      Most freelance editorial writers can show samples. Showing the strategic positioning behind each sample, the call I made on argument and structure, the publication or distribution choice that gave it teeth, is more useful. Anyone can write a 1,500-word piece. Few can defend the choices that made the piece work.
+      <span class="attribution">— On the audit format I send to prospects, 2025</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     VOICE IN ACTION — different formats
+     ============================================================ -->
+<section class="ed-section" style="background: var(--paper-alt);" id="voice">
+  <div class="ed-section-inner">
+    <span class="ed-section-label">02 · The voice in action</span>
+    <h2>Four formats. One operator. The voice carries.</h2>
+    <p class="deck">Most editorial freelancers default to "I write blog posts." A real editorial program ships across four to six formats, each with its own demands. Below are four of the formats I run weekly, with sample excerpts.</p>
+
+    <!-- Format 1: long-form -->
+    <div class="voice-grid">
+      <div class="voice-card long-form-excerpt">
+        <div class="voice-card-tag">
+          <span>Format 01 · long-form essay</span>
+          <strong>under client byline</strong>
+        </div>
+        <h3>The case against fast iteration in B2B content.</h3>
+        <p class="lede">A contrarian working paper on why the rush-to-publish ethos most marketing teams adopted in 2022 has become a quiet liability in 2026.</p>
+        <p>Three years into running content programs at this scale, I have stopped recommending the "publish-three-times-a-week" cadence I used to recommend by default. The economics changed when AI made cheap content infinite. Cheap is no longer the constraint. The constraint is taste, and taste cannot be rushed. The argument I make in this piece is that the brands quietly winning in 2026 publish slower than they did in 2022, on purpose. Their pieces compound because each one is allowed to be a real argument, not just a content-marketing exercise.</p>
+        <p>The pieces themselves are not what changes the business. The internal effect, what publishing under a sharper editorial discipline does to the company's own thinking, is the unspoken second-order benefit nobody puts in a deck.</p>
+      </div>
+      <div class="voice-card thread-mock">
+        <div class="voice-card-tag">
+          <span>Format 02 · long thread</span>
+          <strong>founder-signed</strong>
+        </div>
+        <div class="thread-mock">
+          <div class="thread-post"><strong>Most B2B blogs don't fail at writing. They fail at intent.</strong> If you're publishing 'what is X' content to a Series B SaaS audience, you're writing for the wrong reader. Here's the diagnostic I run before fixing anyone's content program.</div>
+          <div class="thread-post">Ask sales to pull the last 50 closed-won deals. Map the keywords those buyers would have searched the day they decided to evaluate a vendor. If your editorial calendar isn't anchored on those queries, you're publishing into a market that doesn't exist for you.</div>
+          <div class="thread-post">90% of B2B blogs publish into TOFU because that's what an SEO consultant told them to do in 2019. The category has moved. Your buyers don't search "what is observability" anymore. They search "datadog vs grafana for &lt;use case&gt;." Write to where the buyer actually is.</div>
+          <div class="thread-post">If this thread was useful, the longer version with the diagnostic worksheet is in this week's newsletter. Link in bio. <strong>4/4</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Format 3 & 4 -->
+    <div class="voice-grid-2">
+      <div class="voice-card newsletter-mock">
+        <div class="voice-card-tag">
+          <span>Format 03 · newsletter</span>
+          <strong>own byline · weekly</strong>
+        </div>
+        <div class="newsletter-mock">
+          <div class="newsletter-mock-masthead">
+            <div class="newsletter-mock-title">The Editorial Operator</div>
+            <div class="newsletter-mock-sub">Issue 91 · For in-house content leads</div>
+          </div>
+          <h4>The cadence question, settled.</h4>
+          <p>The question I get most from CMOs is "how often should we publish." The honest answer is "as often as you can ship at the quality you've committed to, not more." Most teams choose a cadence by looking at competitors. That's a failure of imagination.</p>
+          <h4>The four cadence patterns that survive.</h4>
+          <p>Patterns one and two are for teams with a single primary writer. Three and four are for teams with an editorial bench. The choice is not about ambition. It's about staffing reality.</p>
+          <div class="newsletter-mock-stats">
+            <span>8,200 subs</span>
+            <span>62% avg open</span>
+            <span>2.4% CTR</span>
+            <span>187 replies / issue</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="voice-card ghostwrite-mock">
+        <div class="voice-card-tag">
+          <span>Format 04 · ghostwritten LinkedIn</span>
+          <strong>founder voice · twice weekly</strong>
+        </div>
+        <div class="ghostwrite-mock">
+          <div class="ghostwrite-mock-author">
+            <div class="ghostwrite-mock-avatar"></div>
+            <div>
+              <div class="ghostwrite-mock-name">[Founder Name]</div>
+              <div class="ghostwrite-mock-title">CEO, [SaaS Company] · Series B</div>
+            </div>
+          </div>
+          <div class="ghostwrite-mock-body">
+            <p style="margin-bottom: 10px;"><strong>I fired our content agency last quarter. I should have done it 18 months ago.</strong></p>
+            <p style="margin-bottom: 10px;">The pieces they delivered were technically fine. Grammatical. SEO-optimized. They were also indistinguishable from the pieces every other observability company was publishing, including the ones I want to put out of business.</p>
+            <p>Here's what I learned from running it back in-house. A short list, then I'll get back to building product.</p>
+          </div>
+          <div class="ghostwrite-mock-stats">
+            <span>📈 14,200 impressions</span>
+            <span>💬 87 comments</span>
+            <span>🔁 41 reposts</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="field-note">
+      <span class="field-note-label">From the margins</span>
+      Voice consistency across four formats is the engineering problem of editorial work. Most ghostwriters can mimic a founder's voice on one platform. Holding the voice across a long-form essay, a thread, a newsletter, and a LinkedIn post, while staying recognizable to the founder's actual peers, is the part that nobody automates.
+      <span class="attribution">— Style notes I send to every new client, week one</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STRATEGIES — editorial frameworks
+     ============================================================ -->
+<section class="ed-section" id="strategies">
+  <div class="ed-section-inner">
+    <span class="ed-section-label">03 · Strategies</span>
+    <h2>The four editorial systems every engagement uses.</h2>
+    <p class="deck">Not techniques. Systems. Each one survived because it answers a question that comes up in every engagement, regardless of the company's stage, vertical, or starting state.</p>
+
+    <div class="ed-frameworks">
+
+      <div class="ed-framework">
+        <div class="ed-framework-num">System I</div>
+        <h3>The Source Extraction Protocol</h3>
+        <p>A weekly 30-minute interview with the founder or SME, structured as a "spoken essay" recording. The transcript is the raw material; the brief is the architecture; the draft is the layer that connects them.</p>
+        <div class="ed-framework-visual">
+          MON 30min · structured interview &rarr;<br>
+          TUE transcript + tag for argument structure &rarr;<br>
+          WED 1-page editorial brief &rarr;<br>
+          THU&ndash;FRI first draft, voice pass, ship
+        </div>
+      </div>
+
+      <div class="ed-framework">
+        <div class="ed-framework-num">System II</div>
+        <h3>The 1-Page Editorial Brief</h3>
+        <p>Every piece is briefed on a single page before drafting. The brief states: the argument, the evidence, the audience, the format, the CTA, the kill rule. Once signed off, the brief is the contract. No infinite-revision loops.</p>
+        <div class="ed-framework-visual">
+          ARGUMENT: a single defensible claim, 20 words<br>
+          EVIDENCE: 3 to 5 specific examples or data points<br>
+          AUDIENCE: who reads, who shares, who doesn't<br>
+          KILL RULE: conditions to retire the piece
+        </div>
+      </div>
+
+      <div class="ed-framework">
+        <div class="ed-framework-num">System III</div>
+        <h3>The Voice Consistency Rubric</h3>
+        <p>A 12-line style guide built from the founder's actual writing in the first 30 days of the engagement. Every draft passes a voice check against the rubric before it ships. The rubric evolves quarterly.</p>
+        <div class="ed-framework-visual">
+          12 lines covering: sentence rhythm, preferred verbs,<br>
+          banned words, contraction posture, casual-vs-formal<br>
+          ratio, citation style, opener style, closer style,<br>
+          metaphor density, humor tolerance, taboo topics.
+        </div>
+      </div>
+
+      <div class="ed-framework">
+        <div class="ed-framework-num">System IV</div>
+        <h3>The Distribution Kit</h3>
+        <p>Every piece ships with a distribution kit. Newsletter copy. Three social-cut variants. Sales-enablement snippet. Internal comms blurb. The piece does five jobs, not one, and reaches five audiences from the same source draft.</p>
+        <div class="ed-framework-visual">
+          1 piece &rarr; 5 distribution surfaces<br>
+          NEWSLETTER · SOCIAL · SALES · INTERNAL · ARCHIVE<br>
+          Built in the same week the piece ships,<br>
+          not as an afterthought.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Editorial calendar visual -->
+    <div class="ed-calendar">
+      <div class="magazine-spread-header">
+        <span>SAMPLE 4-WEEK EDITORIAL CALENDAR · CLIENT</span>
+        <span>v23.4 · LIVE DOC</span>
+      </div>
+      <h3 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: 22px; margin: 14px 0 20px;">How the calendar actually looks.</h3>
+      <div class="ed-cal-grid">
+        <div class="head"></div>
+        <div class="head">Week 01</div>
+        <div class="head">Week 02</div>
+        <div class="head">Week 03</div>
+        <div class="head">Week 04</div>
+
+        <div class="ed-cal-row-label">Flagship</div>
+        <div class="ed-cal-cell flagship">
+          <span class="pill-small">Founder essay</span>
+          The hidden tax on Series B SaaS
+        </div>
+        <div class="ed-cal-cell">—</div>
+        <div class="ed-cal-cell flagship">
+          <span class="pill-small">Working paper</span>
+          The case against fast iteration
+        </div>
+        <div class="ed-cal-cell">—</div>
+
+        <div class="ed-cal-row-label">Newsletter</div>
+        <div class="ed-cal-cell">Issue 91, cadence question</div>
+        <div class="ed-cal-cell">Issue 92, source extraction</div>
+        <div class="ed-cal-cell">Issue 93, brief format teardown</div>
+        <div class="ed-cal-cell">Issue 94, voice rubric</div>
+
+        <div class="ed-cal-row-label">LinkedIn</div>
+        <div class="ed-cal-cell">2 posts, founder</div>
+        <div class="ed-cal-cell">2 posts, founder</div>
+        <div class="ed-cal-cell">2 posts, founder</div>
+        <div class="ed-cal-cell">2 posts, founder</div>
+
+        <div class="ed-cal-row-label">Distribution</div>
+        <div class="ed-cal-cell">Kit shipped for flagship</div>
+        <div class="ed-cal-cell">Repurpose to thread</div>
+        <div class="ed-cal-cell">Kit shipped + analyst seeding</div>
+        <div class="ed-cal-cell">Refresh older cornerstone</div>
+      </div>
+    </div>
+
+    <div class="field-note">
+      <span class="field-note-label">From the margins</span>
+      Most editorial work fails because there is no calendar. Not because the cadence is too aggressive or too slow, but because nothing is committed to in writing. The 4-week sample above is unromantic. It is a working document. The romance of editorial work happens inside the briefs and the drafts. The calendar is the scaffolding the romance hangs from.
+      <span class="attribution">— Onboarding deck, slide 4</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ANALYTICS — editorial numbers
+     ============================================================ -->
+<section class="ed-section" style="background: var(--paper-alt);" id="analytics">
+  <div class="ed-section-inner">
+    <span class="ed-section-label">04 · The numbers</span>
+    <h2>What measurable editorial work looks like.</h2>
+    <p class="deck">Editorial outcomes are slower than performance outcomes and harder to attribute. Below: the four numbers I report on every month, and what each one tells the CMO.</p>
+
+    <div class="ed-analytics-grid">
+      <div class="ed-analytics-card">
+        <div class="ed-analytics-header">
+          <span>Newsletter open rate, 90-day rolling</span>
+          <span>OWN</span>
+        </div>
+        <div class="big-num">62<small>%</small></div>
+        <p class="ctx">Industry benchmark is 23 to 28%. The number reflects audience fit, not list size. Lifting open rate by 10 points is harder and more valuable than tripling subscribers.</p>
+      </div>
+      <div class="ed-analytics-card">
+        <div class="ed-analytics-header">
+          <span>Content-attributed pipeline, last 12 months</span>
+          <span>CLIENT</span>
+        </div>
+        <div class="big-num">$1.4M</div>
+        <p class="ctx">Tracked via UTM &amp; post-conversion survey across two B2B SaaS clients. The number that wins board-meeting conversations.</p>
+      </div>
+    </div>
+
+    <div class="ed-analytics-grid" style="margin-top: 32px;">
+      <div class="ed-analytics-card">
+        <div class="ed-analytics-header">
+          <span>Bylines &amp; speaking placements, 2025&ndash;2026</span>
+          <span>EARNED</span>
+        </div>
+        <div class="big-num">12<small> placements</small></div>
+        <div class="byline-strip">
+          <span>Search Engine Land</span><span>SaaStr keynote</span><span>Forbes Council</span><span>First Round Review</span><span>The Hustle</span><span>MarketingProfs</span><span>Lenny's Newsletter</span><span>Substack feature</span><span>MozCon</span><span>The Generalist</span>
+        </div>
+        <p class="ctx" style="margin-top: 14px;">Half ghosted under client bylines, half under my own name. The number that signals "this operator is in the conversation."</p>
+      </div>
+      <div class="ed-analytics-card">
+        <div class="ed-analytics-header">
+          <span>Refresh / retire / new ratio, monthly</span>
+          <span>CADENCE</span>
+        </div>
+        <div class="big-num">2 : 1 : 3</div>
+        <p class="ctx">For every 3 new pieces shipped, 2 older pieces are refreshed and 1 is retired. Cadence is not "publish more." Cadence is "keep the library alive."</p>
+      </div>
+    </div>
+
+    <div class="field-note">
+      <span class="field-note-label">From the margins</span>
+      The number every founder asks about first is traffic. Traffic is the worst-aligned editorial metric. What you actually want is "did the right reader read this piece, did they remember the argument, did it move them toward us." None of those questions are answered by a clicks count. I have stopped putting traffic on the first page of any editorial report.
+      <span class="attribution">— Monthly report cover note, March 2026</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CASE STUDIES — editorial transformations
+     ============================================================ -->
+<section class="ed-section">
+  <div class="ed-section-inner">
+    <span class="ed-section-label">05 · Engagements</span>
+    <h2>Three programs. Three different starts. Three operating systems applied.</h2>
+    <p class="deck">Full case decks under NDA on request. Below are condensed accounts of the editorial bets and the outcomes.</p>
+
+    <div class="ed-case">
+      <div class="ed-case-head">
+        <div class="ed-case-tag">SaaS · Series B · observability<br>18-month engagement<br>Completed Q2 last year</div>
+        <div>
+          <h3 class="ed-case-headline">The CTO who didn't think of himself as a writer became the most-read voice in the category.</h3>
+        </div>
+      </div>
+      <div class="ed-case-body">
+        <div>
+          <p><strong>The bet.</strong> The CTO was technically brilliant but considered writing "not his job." The bet was that <em>consistency, not virality</em>, would convert his existing network into an editorial moat. One long-form essay on the first Tuesday of every month. No exceptions.</p>
+          <p><strong>The work.</strong> Weekly 30-minute extraction interviews. First-draft generation. Voice pass. Publication. Distribution kit. We ran the loop 18 times. By month four, the CTO read his own pieces and recognized himself.</p>
+          <p><strong>The outcome.</strong> Inbound shifted. Sales started seeing prospects open with "I read your last piece on observability primitives." The Series C deck named content as a deliberate acquisition channel.</p>
+        </div>
+        <div>
+          <div class="ed-case-metrics">
+            <div><div class="ed-case-metric-num">+480%</div><div class="ed-case-metric-label">Newsletter subs</div></div>
+            <div><div class="ed-case-metric-num">38%</div><div class="ed-case-metric-label">Inbound from content</div></div>
+            <div><div class="ed-case-metric-num">5x</div><div class="ed-case-metric-label">Conference invites for CTO</div></div>
+          </div>
+          <div class="field-note">
+            <span class="field-note-label">The moment it turned</span>
+            Month 4, the CTO sent me a screenshot of an email from a competitor's CEO that read "I read your piece this morning and I disagree with most of it, here's why." He forwarded it to me without context. That email was the unlock. From that point forward, he believed the program was working, and the writing got sharper because he was writing into a real conversation.
+            <span class="attribution">— Slack DM, June 2024</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ed-case">
+      <div class="ed-case-head">
+        <div class="ed-case-tag">SaaS · Pre-launch · vertical AI<br>12-month engagement<br>Through Series A close</div>
+        <div>
+          <h3 class="ed-case-headline">Pre-launch editorial built three flagship pieces that became category-defining artifacts.</h3>
+        </div>
+      </div>
+      <div class="ed-case-body">
+        <div>
+          <p><strong>The bet.</strong> Pre-launch content can be teaser marketing (bad) or genuine research that becomes a citable artifact (good). We chose the second. Three flagship pieces, each two months in research, designed to be cited by analysts and competitors before the launch hit.</p>
+          <p><strong>The work.</strong> Six weeks of positioning and voice work before the first piece. I built relationships with three analysts and four journalists who eventually shaped launch coverage. Weekly editorial calls with the CEO.</p>
+          <p><strong>The outcome.</strong> Two of three flagships hit the top of Hacker News on launch week. Analyst coverage was substantive instead of dismissive. The Series A pitch cited content-driven inbound as the proof of category demand.</p>
+        </div>
+        <div>
+          <div class="ed-case-metrics">
+            <div><div class="ed-case-metric-num">0 &rarr; 9,200</div><div class="ed-case-metric-label">Subscribers, pre-launch</div></div>
+            <div><div class="ed-case-metric-num">3 / 3</div><div class="ed-case-metric-label">Flagships top-10 HN</div></div>
+            <div><div class="ed-case-metric-num">$8M</div><div class="ed-case-metric-label">Series A raised</div></div>
+          </div>
+          <div class="field-note">
+            <span class="field-note-label">The moment it turned</span>
+            Week ten, I sent the first flagship draft to the CEO at 2am. He replied within twenty minutes with a single line: "This is what I have been trying to say for two years." That was when I knew the voice extraction had landed. The piece shipped two weeks later and became the most-quoted essay in the category for six months.
+            <span class="attribution">— Notebook, 2024</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ed-case">
+      <div class="ed-case-head">
+        <div class="ed-case-tag">B2B services · fractional CFO firm<br>90-day sprint · completed Q4</div>
+        <div>
+          <h3 class="ed-case-headline">A 90-day sprint produced six cornerstone essays. One closed a $120k engagement that paid for the sprint seven times over.</h3>
+        </div>
+      </div>
+      <div class="ed-case-body">
+        <div>
+          <p><strong>The bet.</strong> Sales-led firms often need 5 to 10 sharp pieces, not an ongoing program. The sprint format respects that. The bet is that six high-quality cornerstone pieces, used as sales enablement, outperform sixty average posts published over the same period.</p>
+          <p><strong>The work.</strong> Two-week strategy phase, then six weeks of writing one piece per week. The final two weeks for distribution setup, training, and handoff to the in-house team.</p>
+          <p><strong>The outcome.</strong> Within 60 days post-sprint, a piece on M&amp;A integration was the trigger for a $120k engagement. The sprint paid for itself before the program ended.</p>
+        </div>
+        <div>
+          <div class="ed-case-metrics">
+            <div><div class="ed-case-metric-num">6</div><div class="ed-case-metric-label">Cornerstone pieces</div></div>
+            <div><div class="ed-case-metric-num">$120k</div><div class="ed-case-metric-label">Engagement, attributed</div></div>
+            <div><div class="ed-case-metric-num">7x</div><div class="ed-case-metric-label">Return on sprint fee</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     READING & TALKS
+     ============================================================ -->
+<section class="ed-section" style="background: var(--paper-alt);">
+  <div class="ed-section-inner">
+    <span class="ed-section-label">06 · Reading &amp; talks</span>
+    <h2>Where the operator's own attention goes.</h2>
+    <p class="deck">A working editor's input matters. The list below is updated quarterly.</p>
+
+    <div class="reading-list">
+      <div class="reading-col">
+        <h4>Currently re-reading</h4>
+        <div class="reading-item">
+          <div>
+            <div class="reading-item-title">"On Writing Well," William Zinsser</div>
+            <div class="reading-item-meta">Sixth pass · the canon for a reason</div>
+          </div>
+          <div class="reading-item-date">2026</div>
+        </div>
+        <div class="reading-item">
+          <div>
+            <div class="reading-item-title">"Show Your Work," Austin Kleon</div>
+            <div class="reading-item-meta">For the distribution chapter, weekly</div>
+          </div>
+          <div class="reading-item-date">2026</div>
+        </div>
+        <div class="reading-item">
+          <div>
+            <div class="reading-item-title">"Several Short Sentences About Writing," Verlyn Klinkenborg</div>
+            <div class="reading-item-meta">For sentence-level discipline, monthly</div>
+          </div>
+          <div class="reading-item-date">2025</div>
+        </div>
+        <div class="reading-item">
+          <div>
+            <div class="reading-item-title">The complete Stewart Brand reader</div>
+            <div class="reading-item-meta">For voice consistency across decades</div>
+          </div>
+          <div class="reading-item-date">2025</div>
+        </div>
+      </div>
+      <div class="reading-col">
+        <h4>Talks &amp; podcasts, last 12 months</h4>
+        <div class="reading-item">
+          <div>
+            <div class="reading-item-title">"Cadence is a Product," SaaStr Annual</div>
+            <div class="reading-item-meta">90-min keynote · 12,000 views</div>
+          </div>
+          <div class="reading-item-date">03/26</div>
+        </div>
+        <div class="reading-item">
+          <div>
+            <div class="reading-item-title">"Why content programs collapse," First Round podcast</div>
+            <div class="reading-item-meta">45-min conversation</div>
+          </div>
+          <div class="reading-item-date">01/26</div>
+        </div>
+        <div class="reading-item">
+          <div>
+            <div class="reading-item-title">"Ghostwriting in the AI era," MozCon</div>
+            <div class="reading-item-meta">35-min talk · slides &amp; transcript online</div>
+          </div>
+          <div class="reading-item-date">09/25</div>
+        </div>
+        <div class="reading-item">
+          <div>
+            <div class="reading-item-title">"The 1-page brief," Demand Curve podcast</div>
+            <div class="reading-item-meta">60-min · cited by 4 marketing teams since</div>
+          </div>
+          <div class="reading-item-date">05/25</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ENGAGEMENTS
+     ============================================================ -->
+<section class="ed-section" id="engagements">
+  <div class="ed-section-inner">
+    <span class="ed-section-label">07 · Engagements</span>
+    <h2>Three formats. Flat fee. Four-client cap.</h2>
+    <p class="deck">Three engagement shapes, scoped clearly. No "we'll quote you after a call" theater.</p>
+
+    <div class="ed-engage-table">
+      <div class="ed-engage-row">
+        <div class="ed-engage-name">Editorial Sprint<small>90-day · pre-launch or burst</small></div>
+        <div class="ed-engage-desc">A 90-day push to ship 6 to 10 cornerstone pieces with positioning, voice, and distribution baked in. For teams that need sharp pieces fast, not an ongoing program.</div>
+        <div class="ed-engage-price">90-day sprint<small>6 cornerstone pieces</small></div>
+        <a href="#cta" class="btn btn-secondary" style="padding: 10px 16px; font-size: 13px;">Book</a>
+      </div>
+      <div class="ed-engage-row">
+        <div class="ed-engage-name">Content Engine<small>12-month minimum</small></div>
+        <div class="ed-engage-desc">Strategy, editorial calendar, weekly publishing, newsletter, monthly performance review. Voice consistency is the goal, not volume.</div>
+        <div class="ed-engage-price">Monthly cadence<small>4 pieces shipped / mo</small></div>
+        <a href="#cta" class="btn btn-primary" style="padding: 10px 16px; font-size: 13px;">Schedule a call</a>
+      </div>
+      <div class="ed-engage-row">
+        <div class="ed-engage-name">Embedded EIC<small>3 days / week</small></div>
+        <div class="ed-engage-desc">Three days a week as your interim Editor-in-Chief. Hire the team, run the calendar, build the voice. For Series B+ companies that know content is core but have not built the function.</div>
+        <div class="ed-engage-price">Editorial direction<small>weekly cadence, embedded</small></div>
+        <a href="#cta" class="btn btn-secondary" style="padding: 10px 16px; font-size: 13px;">Discuss</a>
+      </div>
+    </div>
+
+    <p style="margin-top: 32px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft);">
+      // Not included: design, video production, paid distribution, translation<br>
+      // Engagement cap: 4 active programs &middot; renewal rate: 87% (2023&ndash;2025)
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+     ============================================================ -->
+<section class="ed-section" style="background: var(--paper-alt);">
+  <div class="ed-section-inner">
+    <span class="ed-section-label">08 · About</span>
+    <div class="grid-2" style="gap: 56px; margin-top: 24px; align-items: start;">
+      <div class="placeholder" style="aspect-ratio: 1; min-height: 360px; background: repeating-linear-gradient(0deg, var(--paper), var(--paper) 14px, var(--paper-alt) 14px, var(--paper-alt) 16px);">
+        [PORTRAIT]<br><br>
+        Working environment shot.<br>
+        Notebook, laptop, natural light.
+      </div>
+      <div>
+        <h2 style="font-size: 36px;">Eight years writing inside B2B teams. The last four running editorial programs as an independent.</h2>
+        <p style="margin-top: 16px; font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; color: var(--ink); line-height: 1.7;">Started as a staff writer at a marketing publication. Ran content at two venture-backed SaaS companies through their scale-up years. Went independent in 2022 because the highest-leverage work I had ever done was always the editorial program I built from scratch the second time.</p>
+        <p style="margin-top: 16px; font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; color: var(--ink-soft); line-height: 1.7;">I publish a weekly newsletter (The Editorial Operator, 8,200 subs), co-host a small editorial roundtable for in-house content leads, and cap my client roster at four programs at a time. No AI-first drafting. No subcontracting. No misaligned incentives.</p>
+
+        <div class="field-note">
+          <span class="field-note-label">A note on AI</span>
+          AI is in my workflow for research synthesis, brief pressure-testing, and surface-level copy-editing. The actual prose is human-written, in voice, every time. If you want AI-first content at scale, I will refer you to a different operator. There are good ones.
+          <span class="attribution">— FAQ section, 2026</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FINAL CTA
+     ============================================================ -->
+<section class="ed-section" id="cta">
+  <div class="ed-section-inner">
+    <div class="final-cta" style="background: var(--ink); color: var(--paper); border-radius: 0; padding: 72px 48px; text-align: left; max-width: 820px; margin: 0 auto;">
+      <span class="ed-section-label" style="color: var(--paper); border-color: var(--paper); display: inline-block;">09 · Talk</span>
+      <h2 style="color: var(--paper); font-size: 40px; margin-top: 18px; max-width: 600px;">Book a 30-minute strategy call.</h2>
+      <p style="font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-size: 18px; color: rgba(252,250,246,0.75); max-width: 540px; margin: 16px 0 28px;">We talk through your category, your existing content, and whether an editorial program is the right move for the next 18 months. You leave with an honest read, regardless of outcome.</p>
+      <a href="#" class="btn btn-primary" style="background: var(--accent);">Pick a time &rarr;</a>
+      <p style="margin-top: 24px; font-size: 13px; color: rgba(252,250,246,0.55);">If a different freelancer is a better fit, I'll tell you and offer an intro.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer" style="background: var(--paper); border-top-color: var(--rule);">
+  <div class="footer-inner">
+    <div>
+      <strong style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 700;">Seighton<br><span style="font-style: italic; font-weight: 400; color: var(--ink-soft);">Editorial strategist for B2B founders</span></strong>
+      <p class="mt-16">Currently taking one new engagement for Q3. The Editorial Operator newsletter, 8,200 subscribers.</p>
+    </div>
+    <div>
+      <h4>Work</h4>
+      <ul>
+        <li><a href="#featured">Featured</a></li>
+        <li><a href="#voice">Voice</a></li>
+        <li><a href="#strategies">Strategies</a></li>
+        <li><a href="#analytics">Numbers</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="#">Newsletter</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Email</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Operator</h4>
+      <ul>
+        <li>v1 · 2026</li>
+        <li>4-program cap</li>
+        <li>PHT timezone</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/toggle.js"></script>
+</body>
+</html>

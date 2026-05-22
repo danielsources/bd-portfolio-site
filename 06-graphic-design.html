@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en" data-discipline="design">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Graphic Designer, Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/wireframe.css">
+  <style>
+    /* DESIGN page: portfolio-shelf, specimen-sheet aesthetic =========== */
+    body { background: var(--bg); }
+
+    /* === HERO ============================================================ */
+    .design-hero { padding: 80px 24px 56px; }
+    .design-hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 64px;
+      align-items: center;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+    .design-hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .design-hero h1 {
+      margin: 20px 0 16px;
+      font-size: clamp(36px, 4.4vw, 56px);
+      letter-spacing: -0.02em;
+    }
+    .design-hero p {
+      color: var(--text-muted);
+      font-size: 18px;
+      max-width: 540px;
+      margin-bottom: 32px;
+    }
+    .design-hero-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 40px 0 24px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 0;
+      font-family: var(--font-mono);
+    }
+    .design-hero-meta-item .v {
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .design-hero-meta-item .v small {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .design-hero-meta-item .l {
+      font-size: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 8px;
+    }
+
+    /* === SPECIMEN CARD (hero visual = a typographic spec sheet) ========= */
+    .specimen {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 32px;
+      font-family: var(--font-mono);
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+    .specimen-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px dashed var(--border);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+    .specimen-head strong { color: var(--text); font-weight: 600; }
+    .specimen-type {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 64px;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      margin: 8px 0 4px;
+      color: var(--accent);
+    }
+    .specimen-type-sub {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 22px;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+    .specimen-row {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-muted);
+      align-items: baseline;
+    }
+    .specimen-row .k {
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 10px;
+    }
+    .specimen-row .v { color: var(--text); }
+    .specimen-swatches {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      margin-top: 14px;
+    }
+    .specimen-swatch {
+      aspect-ratio: 1;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+    .specimen-swatch::after {
+      content: attr(data-hex);
+      position: absolute;
+      bottom: -16px;
+      left: 0;
+      right: 0;
+      font-size: 8px;
+      text-align: center;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* === SECTION SCAFFOLD =============================================== */
+    .design-section { padding: 96px 24px; }
+    .design-section-inner { max-width: var(--max-width); margin: 0 auto; }
+    .design-section-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .design-section-num::before {
+      content: "";
+      display: inline-block;
+      width: 28px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    /* === CONTACT SHEET (the work archive) ============================== */
+    .contact-sheet {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 40px;
+      padding: 24px;
+      background: #1a1a1a;
+      border-radius: var(--radius);
+      border: 1px solid #2a2a2a;
+    }
+    .contact-tile {
+      aspect-ratio: 1;
+      background: var(--surface-alt);
+      border: 1px solid #2a2a2a;
+      border-radius: 6px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .contact-tile:hover { transform: scale(1.02); border-color: var(--accent); }
+    .contact-tile-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 6px 8px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: white;
+      background: linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0));
+      padding-top: 24px;
+    }
+    .contact-tile-num {
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.6);
+    }
+    .contact-tile-frame {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-soft);
+    }
+    .contact-tile-bg-1 { background: linear-gradient(135deg, #fef3c7, #fde68a); }
+    .contact-tile-bg-2 { background: linear-gradient(135deg, #1a1a1a, #404040); color: white; }
+    .contact-tile-bg-3 { background: linear-gradient(135deg, #e0e7ff, #c7d2fe); }
+    .contact-tile-bg-4 { background: linear-gradient(135deg, #fce7f3, #fbcfe8); }
+    .contact-tile-bg-5 { background: linear-gradient(135deg, #d1fae5, #a7f3d0); }
+    .contact-tile-bg-6 { background: linear-gradient(135deg, #ffedd5, #fed7aa); }
+    .contact-tile-bg-7 { background: linear-gradient(135deg, #dbeafe, #bfdbfe); }
+    .contact-tile-bg-8 { background: linear-gradient(135deg, #f5f5f4, #e7e5e4); }
+    .contact-tile-bg-9 { background: linear-gradient(135deg, #fafaf9, #ffffff); border-color: var(--border-strong); }
+    .contact-tile-bg-10 { background: linear-gradient(135deg, var(--accent), #b45309); color: white; }
+    .contact-tile-bg-11 { background: linear-gradient(135deg, #ede9fe, #ddd6fe); }
+    .contact-tile-bg-12 { background: linear-gradient(135deg, #1f2937, #4b5563); color: white; }
+    .contact-sheet-strip {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 8px 0;
+      border-top: 1px dashed #404040;
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .contact-sheet-strip strong { color: rgba(255,255,255,0.9); }
+
+    /* === CASE STUDY (design-specific layout, big visual + tight text) === */
+    .design-case {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .design-case-cover {
+      aspect-ratio: 16 / 7;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: 48px 56px;
+    }
+    .design-case-cover-1 { background: linear-gradient(135deg, var(--accent-soft), #fde68a); }
+    .design-case-cover-2 { background: linear-gradient(135deg, #1a1a1a, #2a2a2a); color: white; }
+    .design-case-cover-3 { background: linear-gradient(135deg, #fef9c3, #f5f5f4); }
+    .design-case-cover-grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(0,0,0,0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0,0,0,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+    .design-case-cover-2 .design-case-cover-grid-overlay {
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+    }
+    .design-case-cover-content {
+      position: relative;
+      z-index: 1;
+      max-width: 60%;
+    }
+    .design-case-cover-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      opacity: 0.7;
+    }
+    .design-case-cover-title {
+      font-size: clamp(28px, 3.6vw, 42px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+    }
+    .design-case-cover-2 .design-case-cover-title { color: white; }
+    .design-case-cover-3 .design-case-cover-title { color: var(--accent); font-style: italic; font-weight: 500; }
+    .design-case-meta {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .design-case-meta-item {
+      padding: 18px 24px;
+      border-right: 1px solid var(--border);
+      font-family: var(--font-mono);
+    }
+    .design-case-meta-item:last-child { border-right: none; }
+    .design-case-meta-item .k {
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .design-case-meta-item .v {
+      font-size: 14px;
+      color: var(--text);
+      font-weight: 600;
+    }
+    .design-case-body {
+      padding: 32px 36px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 40px;
+    }
+    .design-case-body h4 {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .design-case-body p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+    .design-case-body p + h4 { margin-top: 16px; }
+    .design-case-asset {
+      background: var(--surface-alt);
+      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
+      padding: 20px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-soft);
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .design-case-asset-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .design-case-asset-row:last-child { border: none; }
+    .design-case-asset-row .v { color: var(--accent); font-weight: 600; }
+
+    /* === BRAND SYSTEM PANEL ============================================ */
+    .brand-system {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px;
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 48px;
+    }
+    .brand-system-mocks { display: flex; flex-direction: column; gap: 14px; }
+    .brand-mock {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .brand-mock-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .brand-mock-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .brand-mock-logo {
+      width: 36px;
+      height: 36px;
+      background: var(--accent);
+      color: white;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-family: var(--font-sans);
+      font-size: 14px;
+    }
+    .brand-mock-logo-alt-1 {
+      background: var(--text);
+    }
+    .brand-mock-logo-alt-2 {
+      background: var(--surface);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+    .brand-mock-text { color: var(--text); font-family: var(--font-sans); font-weight: 600; font-size: 14px; }
+    .brand-mock-sub { color: var(--text-muted); font-size: 11px; margin-top: 2px; }
+
+    /* === DESIGN PRINCIPLES (the rules behind the work) ================= */
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0;
+      margin-top: 40px;
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+    }
+    .principle {
+      padding: 28px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .principle-num {
+      font-family: var(--font-mono);
+      font-size: 32px;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .principle h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+    .principle p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* === STACK (design tools, badge-style) ============================= */
+    .design-stack {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin-top: 32px;
+    }
+    .design-stack-cell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px 12px;
+      text-align: center;
+    }
+    .design-stack-cell .badge {
+      width: 36px;
+      height: 36px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 8px;
+      margin: 0 auto 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .design-stack-cell .nm { font-size: 12px; font-weight: 600; }
+    .design-stack-cell .use { font-family: var(--font-mono); font-size: 9px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
+
+    /* === RATES ========================================================= */
+    .rates-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 40px;
+    }
+    .rate-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .rate-block.featured {
+      border-color: var(--accent);
+      border-width: 2px;
+      background: var(--accent-soft);
+    }
+    .rate-block-name {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .rate-block h3 { font-size: 20px; margin: 8px 0 12px; }
+    .rate-block-price { font-family: var(--font-mono); font-size: 32px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+    .rate-block-price small { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+    .rate-block-desc { color: var(--text-muted); font-size: 13px; margin: 12px 0 18px; line-height: 1.6; }
+    .rate-block-list { list-style: none; font-size: 13px; }
+    .rate-block-list li { padding: 6px 0; color: var(--text-muted); }
+    .rate-block-list li::before { content: "·"; color: var(--accent); margin-right: 8px; font-weight: 700; }
+
+    /* === RESPONSIVE ===================================================== */
+    @media (max-width: 960px) {
+      .design-hero-grid, .design-case-body, .brand-system { grid-template-columns: 1fr; gap: 32px; }
+      .principles, .rates-row { grid-template-columns: 1fr 1fr; }
+      .contact-sheet { grid-template-columns: repeat(3, 1fr); }
+      .design-case-meta { grid-template-columns: repeat(2, 1fr); }
+      .design-case-meta-item:nth-child(2n) { border-right: none; }
+      .design-stack { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .design-hero-meta { grid-template-columns: 1fr; gap: 16px; }
+      .contact-sheet { grid-template-columns: repeat(2, 1fr); }
+      .rates-row, .principles { grid-template-columns: 1fr; }
+      .design-stack { grid-template-columns: repeat(2, 1fr); }
+      .design-case-cover-content { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SITE STRIP -->
+<div class="site-strip">
+  <div class="site-strip-inner">
+    <div class="site-strip-brand">
+      <span class="site-strip-mark">S</span>
+      <span>Seighton <small>&middot; multi-discipline operator</small></span>
+    </div>
+    <nav class="site-strip-nav">
+      <a href="index.html" data-page="home">Home</a>
+      <a href="01-seo-specialist.html" data-page="seo">SEO</a>
+      <a href="02-content-marketing.html" data-page="content">Content</a>
+      <a href="03-social-media.html" data-page="social">Social</a>
+      <a href="04-paid-media.html" data-page="paid">Paid</a>
+      <a href="05-email-marketing.html" data-page="email">Email</a>
+      <a href="06-graphic-design.html" data-page="design" class="active">Design</a>
+      <a href="07-video-editing.html" data-page="video">Video</a>
+    </nav>
+    <div class="site-strip-tag">v1 &middot; 2026</div>
+  </div>
+</div>
+
+<!-- TOP NAV -->
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="topnav-brand">
+      <span class="topnav-brand-mark">S</span>
+      <span>Seighton <span style="color: var(--text-muted); font-weight: 400;">/ graphic designer</span></span>
+    </div>
+    <div class="topnav-links">
+      <a href="#archive">Archive</a>
+      <a href="#cases">Case studies</a>
+      <a href="#system">Brand systems</a>
+      <a href="#principles">Principles</a>
+      <a href="#rates">Rates</a>
+    </div>
+    <div class="topnav-actions">
+      <button class="btn-anno-toggle" type="button">Hide field notes</button>
+      <a href="#cta" class="btn btn-primary" style="padding: 8px 14px; font-size: 13px;">Book scope call</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="design-hero">
+  <div class="design-hero-grid">
+    <div>
+      <div class="design-hero-eyebrow">Graphic Design &middot; Brand Systems &middot; Campaign Art Direction</div>
+      <h1>Design that earns its seat at the brief, not just the file delivery.</h1>
+      <p>I design brand systems, landing-page art direction, and campaign assets for B2B SaaS, DTC, and marketplace operators. The work is shipped as part of an integrated marketing operator engagement, not in isolation, because design that arrives last almost always arrives wrong.</p>
+
+      <div class="design-hero-meta">
+        <div class="design-hero-meta-item">
+          <div class="v">62<small> brand systems</small></div>
+          <div class="l">Shipped, 2014 to now</div>
+        </div>
+        <div class="design-hero-meta-item">
+          <div class="v">240<small> landing pages</small></div>
+          <div class="l">Designed end-to-end</div>
+        </div>
+        <div class="design-hero-meta-item">
+          <div class="v">11<small> years</small></div>
+          <div class="l">In production</div>
+        </div>
+      </div>
+
+      <div class="hero-ctas">
+        <a href="#archive" class="btn btn-primary">See the archive</a>
+        <a href="#cta" class="btn btn-secondary">Book a scope call</a>
+      </div>
+    </div>
+
+    <!-- Specimen sheet (typographic spec) -->
+    <div class="specimen">
+      <div class="specimen-head">
+        <div><strong>SPECIMEN</strong> &middot; House system</div>
+        <div>SG-DS / v3</div>
+      </div>
+      <div class="specimen-type">Aa Bb Cc</div>
+      <div class="specimen-type-sub">Designed to be set wide. Read close. Pay attention.</div>
+
+      <div class="specimen-row">
+        <div class="k">Display</div>
+        <div class="v">Inter Tight, 700, -0.025em tracking</div>
+      </div>
+      <div class="specimen-row">
+        <div class="k">Body</div>
+        <div class="v">Inter, 400, 16px / 1.6</div>
+      </div>
+      <div class="specimen-row">
+        <div class="k">Mono</div>
+        <div class="v">JetBrains Mono, 12px caps</div>
+      </div>
+      <div class="specimen-row">
+        <div class="k">Grid</div>
+        <div class="v">12 col &middot; 1180 max &middot; 24px gutter</div>
+      </div>
+      <div class="specimen-row">
+        <div class="k">Radius</div>
+        <div class="v">12 / 8 / 999 &middot; never 4, never 6</div>
+      </div>
+
+      <div class="specimen-swatches">
+        <div class="specimen-swatch" data-hex="#a16207" style="background: #a16207;"></div>
+        <div class="specimen-swatch" data-hex="#fef9c3" style="background: #fef9c3;"></div>
+        <div class="specimen-swatch" data-hex="#171717" style="background: #171717;"></div>
+        <div class="specimen-swatch" data-hex="#fafaf9" style="background: #fafaf9;"></div>
+        <div class="specimen-swatch" data-hex="#737373" style="background: #737373;"></div>
+      </div>
+      <div style="height: 18px;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     1. ARCHIVE (contact sheet, the work)
+     ============================================================ -->
+<section class="design-section" id="archive" style="background: var(--surface);">
+  <div class="design-section-inner">
+    <div class="design-section-num">01 / Archive</div>
+    <h2>Twelve covers from the last three years.</h2>
+    <p class="lead" style="max-width: 720px;">A contact sheet, not a portfolio reel. The point is to show the range and the consistency at the same time. Hover any tile to read the engagement; click through to the full case (next section).</p>
+
+    <div class="contact-sheet">
+      <div class="contact-tile contact-tile-bg-1">
+        <div class="contact-tile-num">01 / 12</div>
+        <div class="contact-tile-frame">[BRAND COVER]</div>
+        <div class="contact-tile-label">Northwind &middot; B2B SaaS rebrand</div>
+      </div>
+      <div class="contact-tile contact-tile-bg-2">
+        <div class="contact-tile-num" style="color: rgba(255,255,255,0.7);">02 / 12</div>
+        <div class="contact-tile-frame" style="color: rgba(255,255,255,0.45);">[CAMPAIGN]</div>
+        <div class="contact-tile-label">Tally &middot; Series A launch</div>
+      </div>
+      <div class="contact-tile contact-tile-bg-3">
+        <div class="contact-tile-num">03 / 12</div>
+        <div class="contact-tile-frame">[LANDING ART]</div>
+        <div class="contact-tile-label">Holdco &middot; pricing v3</div>
+      </div>
+      <div class="contact-tile contact-tile-bg-4">
+        <div class="contact-tile-num">04 / 12</div>
+        <div class="contact-tile-frame">[PACKAGING]</div>
+        <div class="contact-tile-label">Pommel DTC &middot; refill line</div>
+      </div>
+      <div class="contact-tile contact-tile-bg-5">
+        <div class="contact-tile-num">05 / 12</div>
+        <div class="contact-tile-frame">[REPORT]</div>
+        <div class="contact-tile-label">Atlas &middot; investor update</div>
+      </div>
+      <div class="contact-tile contact-tile-bg-6">
+        <div class="contact-tile-num">06 / 12</div>
+        <div class="contact-tile-frame">[CONFERENCE]</div>
+        <div class="contact-tile-label">Outpost &middot; booth + deck</div>
+      </div>
+      <div class="contact-tile contact-tile-bg-7">
+        <div class="contact-tile-num">07 / 12</div>
+        <div class="contact-tile-frame">[PRODUCT UI]</div>
+        <div class="contact-tile-label">Reef &middot; dashboard kit</div>
+      </div>
+      <div class="contact-tile contact-tile-bg-8">
+        <div class="contact-tile-num">08 / 12</div>
+        <div class="contact-tile-frame">[EDITORIAL]</div>
+        <div class="contact-tile-label">Field Notes &middot; quarterly</div>
+      </div>
+      <div class="contact-tile contact-tile-bg-9">
+        <div class="contact-tile-num">09 / 12</div>
+        <div class="contact-tile-frame">[STATIONERY]</div>
+        <div class="contact-tile-label">Boulder Co &middot; identity kit</div>
+      </div>
+      <div class="contact-tile contact-tile-bg-10">
+        <div class="contact-tile-num" style="color: rgba(255,255,255,0.7);">10 / 12</div>
+        <div class="contact-tile-frame" style="color: rgba(255,255,255,0.7);">[AD CREATIVE]</div>
+        <div class="contact-tile-label">Mirror &middot; Q4 paid set</div>
+      </div>
+      <div class="contact-tile contact-tile-bg-11">
+        <div class="contact-tile-num">11 / 12</div>
+        <div class="contact-tile-frame">[EMAIL]</div>
+        <div class="contact-tile-label">Lapse &middot; lifecycle visuals</div>
+      </div>
+      <div class="contact-tile contact-tile-bg-12">
+        <div class="contact-tile-num" style="color: rgba(255,255,255,0.7);">12 / 12</div>
+        <div class="contact-tile-frame" style="color: rgba(255,255,255,0.6);">[MOTION]</div>
+        <div class="contact-tile-label">Marquee &middot; brand bumpers</div>
+      </div>
+      <div class="contact-sheet-strip">
+        <div>SEIGHTON DESIGN ARCHIVE &middot; 2023–2026 &middot; <strong>12 / 240 shown</strong></div>
+        <div>v1 &middot; SAMPLE SET</div>
+      </div>
+    </div>
+
+    <div class="field-note">
+      <span class="field-note-label">Why a contact sheet, not a reel</span>
+      Most designer portfolios are reels: one piece at a time, full screen, slow autoplay. They feel impressive. They also hide whether the designer can be consistent across thirty deliverables in a quarter. The contact sheet shows the consistency at the same time as the range, which is the actually-useful answer to the question buyers are really asking.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     2. CASE STUDIES
+     ============================================================ -->
+<section class="design-section" id="cases">
+  <div class="design-section-inner">
+    <div class="design-section-num">02 / Case studies</div>
+    <h2>Three engagements, three problem shapes, three different fixes.</h2>
+    <p class="lead" style="max-width: 720px;">Each was shipped inside an integrated retainer, which means design did not arrive last. The brief, the copy, the SEO architecture, and the art direction were resolved together, on the same week, in the same head.</p>
+
+    <!-- CASE 1 -->
+    <div class="design-case" style="margin-top: 40px;">
+      <div class="design-case-cover design-case-cover-1">
+        <div class="design-case-cover-grid-overlay"></div>
+        <div class="design-case-cover-content">
+          <div class="design-case-cover-tag">Brand system rebuild &middot; B2B SaaS &middot; Series B</div>
+          <div class="design-case-cover-title">From "nine voices in a trench coat" to one system the founder recognized.</div>
+        </div>
+      </div>
+      <div class="design-case-meta">
+        <div class="design-case-meta-item">
+          <div class="k">Client</div>
+          <div class="v">Marketplace ($14M GMV)</div>
+        </div>
+        <div class="design-case-meta-item">
+          <div class="k">Timeline</div>
+          <div class="v">10 weeks</div>
+        </div>
+        <div class="design-case-meta-item">
+          <div class="k">Surfaces</div>
+          <div class="v">9 touchpoints</div>
+        </div>
+        <div class="design-case-meta-item">
+          <div class="k">Disciplines</div>
+          <div class="v">Design + Content + Email + SEO</div>
+        </div>
+      </div>
+      <div class="design-case-body">
+        <div>
+          <h4>What the client said on the first call</h4>
+          <p>"The product is growing faster than the brand. The site, the emails, the social, the help docs, the investor deck, and my LinkedIn don't feel like the same company anymore. It feels like watching the company become a stranger."</p>
+          <h4>What I built</h4>
+          <p>A house system that survives team turnover: type stack, color system (3 weighted greys plus one weighted accent, no accidental hues), grid (12 col on web, 6 col on email), iconography rules ("never two stroke weights in one composition"), and a single voice doc the team writes everything against now.</p>
+          <h4>What changed after week 10</h4>
+          <p>The system did not become "nice design." It became something the team could ship against without asking. Founder stopped getting tagged for visual review on every Slack share. The product surfaced 4 net-new features in the next quarter without any of them feeling visually orphaned.</p>
+        </div>
+        <div class="design-case-asset">
+          <div style="font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); padding-bottom: 8px; border-bottom: 1px solid var(--border);">SHIPPED ARTIFACTS</div>
+          <div>
+            <div class="design-case-asset-row">
+              <span>Brand book (PDF)</span>
+              <span class="v">62 pp</span>
+            </div>
+            <div class="design-case-asset-row">
+              <span>Figma component library</span>
+              <span class="v">140 comp</span>
+            </div>
+            <div class="design-case-asset-row">
+              <span>Email template kit</span>
+              <span class="v">8 layouts</span>
+            </div>
+            <div class="design-case-asset-row">
+              <span>Landing page templates</span>
+              <span class="v">6 page types</span>
+            </div>
+            <div class="design-case-asset-row">
+              <span>Voice & tone doc</span>
+              <span class="v">14 pp</span>
+            </div>
+            <div class="design-case-asset-row">
+              <span>Founder LinkedIn kit</span>
+              <span class="v">12 templates</span>
+            </div>
+          </div>
+          <div style="font-size: 9px; color: var(--text-muted); padding-top: 8px; border-top: 1px solid var(--border);">All handoff in Figma + GitHub-versioned brand book.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 2 -->
+    <div class="design-case">
+      <div class="design-case-cover design-case-cover-2">
+        <div class="design-case-cover-grid-overlay"></div>
+        <div class="design-case-cover-content">
+          <div class="design-case-cover-tag" style="color: rgba(255,255,255,0.6);">Campaign art direction &middot; DTC &middot; 6 months</div>
+          <div class="design-case-cover-title">24 paid campaigns shipped in 6 months, on a 4-day brief-to-live rhythm.</div>
+        </div>
+      </div>
+      <div class="design-case-meta">
+        <div class="design-case-meta-item">
+          <div class="k">Client</div>
+          <div class="v">DTC apparel</div>
+        </div>
+        <div class="design-case-meta-item">
+          <div class="k">Rhythm</div>
+          <div class="v">Mon brief, Thu live</div>
+        </div>
+        <div class="design-case-meta-item">
+          <div class="k">Campaigns</div>
+          <div class="v">24 / 6 months</div>
+        </div>
+        <div class="design-case-meta-item">
+          <div class="k">Disciplines</div>
+          <div class="v">Design + Video + Content + Social</div>
+        </div>
+      </div>
+      <div class="design-case-body">
+        <div>
+          <h4>The bottleneck the old agency could not fix</h4>
+          <p>4-week cycle, three vendors, one campaign per month, every campaign behind the trend by week three. The client thought the bug was vendor speed. The bug was the seams between brief, design, copy, and cut.</p>
+          <h4>The integrated rhythm</h4>
+          <p>Monday brief written in the same hour the design moodboard locked. Tuesday the static set + copy variants shipped. Wednesday the video cut. Thursday live. Friday teardown. Same rhythm, every week, for six months. Twenty-four campaigns. Same head.</p>
+          <h4>What the rhythm makes possible</h4>
+          <p>The interesting outcome wasn't volume. It was the kill rate: 9 of the 24 campaigns were re-cut by the following Friday because the Thursday read said the angle was wrong. In the old cycle a wrong angle was a four-week loss. In the integrated cycle a wrong angle was a Friday afternoon.</p>
+        </div>
+        <div class="design-case-asset">
+          <div style="font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); padding-bottom: 8px; border-bottom: 1px solid var(--border);">QUARTERLY RHYTHM</div>
+          <div>
+            <div class="design-case-asset-row">
+              <span>Mon &middot; Brief + moodboard lock</span>
+              <span class="v">2 hr</span>
+            </div>
+            <div class="design-case-asset-row">
+              <span>Tue &middot; Static set + copy</span>
+              <span class="v">5 hr</span>
+            </div>
+            <div class="design-case-asset-row">
+              <span>Wed &middot; Video cut + thumbnails</span>
+              <span class="v">4 hr</span>
+            </div>
+            <div class="design-case-asset-row">
+              <span>Thu &middot; Live + tracking wired</span>
+              <span class="v">1 hr</span>
+            </div>
+            <div class="design-case-asset-row">
+              <span>Fri &middot; Teardown + next brief</span>
+              <span class="v">2 hr</span>
+            </div>
+            <div class="design-case-asset-row" style="border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 4px;">
+              <span><strong style="color: var(--text);">Total / campaign</strong></span>
+              <span class="v">14 hr</span>
+            </div>
+          </div>
+          <div style="font-size: 9px; color: var(--text-muted); padding-top: 8px; border-top: 1px solid var(--border);">Old cycle: 80–120 hr across 3 vendors.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 3 -->
+    <div class="design-case">
+      <div class="design-case-cover design-case-cover-3">
+        <div class="design-case-cover-grid-overlay"></div>
+        <div class="design-case-cover-content">
+          <div class="design-case-cover-tag">Landing page art direction &middot; SaaS &middot; Series C</div>
+          <div class="design-case-cover-title">Quiet pages. Loud conversions.</div>
+        </div>
+      </div>
+      <div class="design-case-meta">
+        <div class="design-case-meta-item">
+          <div class="k">Client</div>
+          <div class="v">B2B Series C</div>
+        </div>
+        <div class="design-case-meta-item">
+          <div class="k">Pages</div>
+          <div class="v">14 over 1 quarter</div>
+        </div>
+        <div class="design-case-meta-item">
+          <div class="k">Conv. lift</div>
+          <div class="v">+38% median</div>
+        </div>
+        <div class="design-case-meta-item">
+          <div class="k">Disciplines</div>
+          <div class="v">Design + Content + SEO</div>
+        </div>
+      </div>
+      <div class="design-case-body">
+        <div>
+          <h4>The argument I made on day 1</h4>
+          <p>The previous pages had been art-directed to look like growth-stage software (gradient grid, glow effects, AI orbs, the works). The buyers were enterprise procurement and security leaders. The visual language was wrong for the buyer, not for the category.</p>
+          <h4>The redesign decision</h4>
+          <p>Strip every page back to a typographic spec sheet aesthetic: serious type, generous whitespace, evidence-dense panels, no decorative illustration. Looked, deliberately, like enterprise software documentation. Felt, deliberately, like a calmer place to make a six-figure purchase decision.</p>
+          <h4>What changed at the buying committee</h4>
+          <p>Conversion rate on the 14 redesigned pages went up by a median of 38%, but the more interesting metric was the inbound demo notes: "we were quoting your pricing page in the procurement committee." The pages were now usable as buying-committee artifacts, not just visit destinations.</p>
+        </div>
+        <div class="design-case-asset">
+          <div style="font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); padding-bottom: 8px; border-bottom: 1px solid var(--border);">PAGE SET</div>
+          <div>
+            <div class="design-case-asset-row">
+              <span>Pricing</span>
+              <span class="v">+52% conv</span>
+            </div>
+            <div class="design-case-asset-row">
+              <span>Security &amp; trust</span>
+              <span class="v">+44%</span>
+            </div>
+            <div class="design-case-asset-row">
+              <span>Enterprise tier landing</span>
+              <span class="v">+41%</span>
+            </div>
+            <div class="design-case-asset-row">
+              <span>Integrations index</span>
+              <span class="v">+38%</span>
+            </div>
+            <div class="design-case-asset-row">
+              <span>Compare-vs templates (x6)</span>
+              <span class="v">+34% avg</span>
+            </div>
+            <div class="design-case-asset-row">
+              <span>Solution pages (x4)</span>
+              <span class="v">+31% avg</span>
+            </div>
+          </div>
+          <div style="font-size: 9px; color: var(--text-muted); padding-top: 8px; border-top: 1px solid var(--border);">Measured vs. previous design over 90 days.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="field-note">
+      <span class="field-note-label">From the engagement</span>
+      The third case is the one I think about most often. The most common mistake design makes inside marketing teams is performing competence at the visual style of the category instead of designing for the actual buyer. The fix is almost always to look less impressive on first scroll and to be more useful by the fourth scroll. Buyers reward the second thing every time.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     3. BRAND SYSTEM (what a deliverable actually looks like)
+     ============================================================ -->
+<section class="design-section" id="system" style="background: var(--surface);">
+  <div class="design-section-inner">
+    <div class="design-section-num">03 / Brand systems</div>
+    <h2>What you actually get when you commission a brand system.</h2>
+    <p class="lead" style="max-width: 720px;">Not a logo. Not a moodboard. A system the team can ship against without me in the room. Below: a sample slice of what the deliverable looks like.</p>
+
+    <div class="brand-system">
+      <div>
+        <h3>The principle: one head designed it, the whole team can extend it.</h3>
+        <p style="color: var(--text-muted); font-size: 14px; line-height: 1.7; margin-bottom: 14px;">A brand system that needs the designer in every conversation is a brand system that fails on month 4. The brief I write for myself on day 1 of every engagement is: design a system the founder, the marketer, and the next hire can apply correctly without asking me anything.</p>
+        <p style="color: var(--text-muted); font-size: 14px; line-height: 1.7;">The artifacts below are the visible part. The invisible part is the constraint structure underneath, which is what makes the visible part survive contact with twelve different team members all shipping under deadline.</p>
+        <div class="field-note">
+          <span class="field-note-label">The hard part</span>
+          The hard part of a brand system is not the visual decisions. The hard part is removing the decorative options that make it look impressive in the brand book and undisciplined in production. A good system is mostly subtraction.
+        </div>
+      </div>
+      <div class="brand-system-mocks">
+        <div class="brand-mock">
+          <div class="brand-mock-head">
+            <div>Logo lockup</div>
+            <div>3 variants</div>
+          </div>
+          <div class="brand-mock-row">
+            <div class="brand-mock-logo">S</div>
+            <div>
+              <div class="brand-mock-text">Seighton</div>
+              <div class="brand-mock-sub">Primary &middot; on light</div>
+            </div>
+          </div>
+          <div class="brand-mock-row" style="margin-top: 10px;">
+            <div class="brand-mock-logo brand-mock-logo-alt-1">S</div>
+            <div>
+              <div class="brand-mock-text">Seighton</div>
+              <div class="brand-mock-sub">Mono &middot; on dark</div>
+            </div>
+          </div>
+          <div class="brand-mock-row" style="margin-top: 10px;">
+            <div class="brand-mock-logo brand-mock-logo-alt-2">S</div>
+            <div>
+              <div class="brand-mock-text">Seighton</div>
+              <div class="brand-mock-sub">Outlined &middot; on accent</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="brand-mock">
+          <div class="brand-mock-head">
+            <div>Type ramp</div>
+            <div>6 sizes</div>
+          </div>
+          <div style="font-family: var(--font-sans); font-weight: 700; font-size: 28px; letter-spacing: -0.02em; line-height: 1;">Display 28</div>
+          <div style="font-family: var(--font-sans); font-weight: 600; font-size: 18px; margin-top: 8px;">Subhead 18</div>
+          <div style="font-family: var(--font-sans); font-size: 14px; color: var(--text-muted); margin-top: 6px;">Body 14 &middot; reads at 1.6 line height across all surfaces.</div>
+          <div style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-top: 6px; text-transform: uppercase; letter-spacing: 0.08em;">CAPS 11 &middot; FOR TAGS</div>
+        </div>
+
+        <div class="brand-mock">
+          <div class="brand-mock-head">
+            <div>Surface scale</div>
+            <div>3 layers</div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;">
+            <div style="background: var(--bg); padding: 14px 8px; border-radius: 6px; text-align: center; font-size: 10px; color: var(--text-muted);">BG #fafaf9</div>
+            <div style="background: var(--surface); padding: 14px 8px; border-radius: 6px; text-align: center; font-size: 10px; color: var(--text-muted); border: 1px solid var(--border);">Surface #fff</div>
+            <div style="background: var(--accent); padding: 14px 8px; border-radius: 6px; text-align: center; font-size: 10px; color: white;">Accent #a16207</div>
+          </div>
+          <div style="font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); margin-top: 8px;">No fourth surface. No shadow as colour. No exceptions.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     4. PRINCIPLES (the rules behind the work)
+     ============================================================ -->
+<section class="design-section" id="principles">
+  <div class="design-section-inner">
+    <div class="design-section-num">04 / Principles</div>
+    <h2>Four rules I will not break, even when asked to.</h2>
+    <p class="lead" style="max-width: 720px;">Most design feedback rounds get bad when the principles are implicit. These are mine, written down, so the conversation can happen on the principle instead of on the file.</p>
+
+    <div class="principles">
+      <div class="principle">
+        <div class="principle-num">01</div>
+        <h3>The grid is not negotiable.</h3>
+        <p>Every page, every email, every deck slide, every social post, sits on a published grid the whole team can name. The grid is the contract between disciplines: when the SEO writer hands me a page outline, the slots are already drawn. When the developer builds, the rhythm is already enforced. The cost of off-grid one-offs is paid by month 6, not on day 1.</p>
+      </div>
+
+      <div class="principle">
+        <div class="principle-num">02</div>
+        <h3>One weighted accent. No exceptions.</h3>
+        <p>Brand systems with two accents become brand systems with five accents within a year. Every system I ship locks one accent (chosen by the brand temperature, not by the founder's favorite color), and a neutral palette of three weighted greys. Accent is used to point. Greys are used to compose. The discipline is the system; the discipline is also why the system survives.</p>
+      </div>
+
+      <div class="principle">
+        <div class="principle-num">03</div>
+        <h3>Decorative motion only when it earns its place.</h3>
+        <p>Animation is the easiest way to make a static design feel modern and the easiest way to make a serious brand feel cheap. I default to no motion on shipping pages, and add motion only when the motion is the message (a process unfolding, a number ticking up). Motion that exists because the platform allows it is removed in review.</p>
+      </div>
+
+      <div class="principle">
+        <div class="principle-num">04</div>
+        <h3>Production fidelity > render fidelity.</h3>
+        <p>A brand book that looks immaculate in keynote and falls apart when the customer success team tries to make a screenshot deck is a failed brand book. I design every system against the worst-case shipping condition (rushed handoff, no designer in the meeting, the production tool is whatever the team already uses). That constraint is the actual brief.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     5. STACK
+     ============================================================ -->
+<section class="design-section" id="stack" style="background: var(--surface);">
+  <div class="design-section-inner">
+    <div class="design-section-num">05 / Stack</div>
+    <h2>The tools, with what each is actually used for.</h2>
+
+    <div class="design-stack">
+      <div class="design-stack-cell">
+        <div class="badge">Fg</div>
+        <div class="nm">Figma</div>
+        <div class="use">System &middot; UI</div>
+      </div>
+      <div class="design-stack-cell">
+        <div class="badge">Ai</div>
+        <div class="nm">Illustrator</div>
+        <div class="use">Marks &middot; type</div>
+      </div>
+      <div class="design-stack-cell">
+        <div class="badge">Ps</div>
+        <div class="nm">Photoshop</div>
+        <div class="use">Comp &middot; retouch</div>
+      </div>
+      <div class="design-stack-cell">
+        <div class="badge">Id</div>
+        <div class="nm">InDesign</div>
+        <div class="use">Brand book</div>
+      </div>
+      <div class="design-stack-cell">
+        <div class="badge">Af</div>
+        <div class="nm">After Effects</div>
+        <div class="use">Brand motion</div>
+      </div>
+      <div class="design-stack-cell">
+        <div class="badge">Wb</div>
+        <div class="nm">Webflow</div>
+        <div class="use">LP prototype</div>
+      </div>
+      <div class="design-stack-cell">
+        <div class="badge">Fr</div>
+        <div class="nm">Framer</div>
+        <div class="use">Interactive</div>
+      </div>
+      <div class="design-stack-cell">
+        <div class="badge">Pr</div>
+        <div class="nm">Procreate</div>
+        <div class="use">Sketch</div>
+      </div>
+      <div class="design-stack-cell">
+        <div class="badge">Nt</div>
+        <div class="nm">Notion</div>
+        <div class="use">Voice doc</div>
+      </div>
+      <div class="design-stack-cell">
+        <div class="badge">Lm</div>
+        <div class="nm">Loom</div>
+        <div class="use">Handoff</div>
+      </div>
+      <div class="design-stack-cell">
+        <div class="badge">Gh</div>
+        <div class="nm">GitHub</div>
+        <div class="use">Brand book</div>
+      </div>
+      <div class="design-stack-cell">
+        <div class="badge">AI</div>
+        <div class="nm">Claude</div>
+        <div class="use">Doc + sweep</div>
+      </div>
+    </div>
+
+    <div class="field-note">
+      <span class="field-note-label">A note on AI tooling</span>
+      I use AI heavily in the documentation and review layer: writing brand voice docs, sweeping for inconsistency across landing pages, generating system variants to pressure-test. I do not use it for source design files. The constraint is taste, not labor; the parts that benefit from automation are the ones humans skip.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     6. RATES
+     ============================================================ -->
+<section class="design-section" id="rates">
+  <div class="design-section-inner">
+    <div class="design-section-num">06 / Rates</div>
+    <h2>Three ways to engage design, ranked by scope.</h2>
+    <p class="lead" style="max-width: 720px;">The integrated retainer is on the <a href="index.html#engage" style="color: var(--accent); text-decoration: underline;">home page</a> if you want the full operator. The shapes below are for design-only engagements.</p>
+
+    <div class="rates-row">
+      <div class="rate-block">
+        <div class="rate-block-name">Sprint</div>
+        <h3>Single-deliverable scope</h3>
+        <div class="rate-block-price">Single deliverable <small>2-4 week window</small></div>
+        <p class="rate-block-desc">One landing page art direction, one ad-creative set, one brand refresh. Fixed scope, fixed window.</p>
+        <ul class="rate-block-list">
+          <li>2-4 week window</li>
+          <li>Up to 3 revision rounds</li>
+          <li>Source files + brand-aligned exports</li>
+          <li>50% upfront, 50% on delivery</li>
+        </ul>
+      </div>
+      <div class="rate-block featured">
+        <div class="rate-block-name">Retainer</div>
+        <h3>Embedded design partner</h3>
+        <div class="rate-block-price">Monthly cadence <small>40 design hours / mo</small></div>
+        <p class="rate-block-desc">Design-only retainer for teams who already have the rest of marketing handled. Weekly loop, full discipline coverage.</p>
+        <ul class="rate-block-list">
+          <li>40 design hours / month</li>
+          <li>Mon-Fri rhythm, async by default</li>
+          <li>Brand book maintained quarterly</li>
+          <li>3-month minimum, month-to-month after</li>
+        </ul>
+      </div>
+      <div class="rate-block">
+        <div class="rate-block-name">System</div>
+        <h3>Full brand-system build</h3>
+        <div class="rate-block-price">Full brand build <small>10-14 week timeline</small></div>
+        <p class="rate-block-desc">From audit to shipped system: type, color, grid, logo system, voice doc, component library, deliverable templates.</p>
+        <ul class="rate-block-list">
+          <li>10-14 week timeline</li>
+          <li>~62 page brand book + Figma kit</li>
+          <li>Team training session included</li>
+          <li>Quarterly check-in for first year</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     7. FAQ
+     ============================================================ -->
+<section class="design-section" id="faq" style="background: var(--surface);">
+  <div class="design-section-inner">
+    <div class="design-section-num">07 / FAQ</div>
+    <h2>The questions design clients ask before the first call.</h2>
+
+    <div style="max-width: 820px; margin-top: 32px;">
+      <div class="faq-item">
+        <div class="faq-q">Can I hire you just for design, or only as part of the integrated retainer?</div>
+        <div class="faq-a">Both work. The design-only retainer is real and scoped above. Most clients eventually convert to the integrated model because the design work compounds when the brief, copy, and channel decisions are happening in the same head, but a design-only engagement is a clean way to test the working relationship first.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do you ship final production code, or just design files?</div>
+        <div class="faq-a">Design files in Figma, brand book in InDesign/PDF, landing page prototypes in Webflow or Framer. I do not ship production frontend code as my deliverable; I work tightly with whoever does. For most teams that is a Webflow developer or an in-house front-end engineer. I write the handoff doc.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How do you handle subjective design feedback from founders?</div>
+        <div class="faq-a">I write the principles down on day 1 (see section 04), and we agree on them before any visual work. From there, every feedback round is anchored to a named principle, not "I just don't love it." Most subjective feedback turns out to be a missed principle. The ones that are actually subjective get scheduled into a single review meeting per sprint, not Slack drips.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Are the screenshots on this page from real engagements?</div>
+        <div class="faq-a">The contact sheet is composed of representative covers because most clients prefer the work stays internal. The frameworks, rhythm, and case-study details are real. References available on a 30-minute intro call.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do you work with agencies, or only direct?</div>
+        <div class="faq-a">Direct only. The integrated-operator model breaks down under a layer of agency PM, and I am not interested in white-label work. If you are an agency reading this for a client, the better path is to introduce me to the client directly.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     8. FINAL CTA
+     ============================================================ -->
+<section class="design-section" id="cta">
+  <div class="design-section-inner">
+    <div class="final-cta">
+      <h2>Quiet brand. Loud results.</h2>
+      <p>If you are looking for a designer who shows up to the brief, not just the file delivery, the next step is a 30-minute scope call. Bring the actual problem; we will figure out the right scope shape from there.</p>
+      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <a href="#" class="btn btn-primary">Book scope call</a>
+        <a href="#" class="btn btn-secondary" style="background: transparent; color: white; border-color: rgba(255,255,255,0.3);">Send a brief</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <strong style="font-family: var(--font-mono); font-size: 14px;">SEIGHTON &middot; GRAPHIC DESIGNER</strong>
+      <p class="mt-16">Brand systems, landing-page art direction, campaign creative. Part of the integrated multi-discipline operator engagement, also available as a design-only retainer.</p>
+    </div>
+    <div>
+      <h4>Work</h4>
+      <ul>
+        <li><a href="#archive">Archive</a></li>
+        <li><a href="#cases">Case studies</a></li>
+        <li><a href="#system">Brand systems</a></li>
+        <li><a href="#principles">Principles</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Dribbble</a></li>
+        <li><a href="#">Email</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Operator</h4>
+      <ul>
+        <li>v1 &middot; 2026</li>
+        <li>4-client cap</li>
+        <li>PHT timezone</li>
+        <li><a href="index.html">All disciplines &rarr;</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/toggle.js"></script>
+</body>
+</html>

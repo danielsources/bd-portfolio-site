@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en" data-discipline="email">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lifecycle Operator, Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/wireframe.css">
+  <style>
+    /* ===== EMAIL: architectural / schematic aesthetic =============== */
+    :root {
+      --em-paper: #fdfaf5;
+      --em-paper-2: #f7f1e7;
+      --em-ink: #1c1410;
+      --em-ink-soft: #5c5043;
+      --em-rule: #d6cfc1;
+      --em-rule-strong: #b8ad97;
+      --em-blueprint: #1e3a8a;
+    }
+    body { background: var(--em-paper); color: var(--em-ink); }
+
+    /* Hero with lifecycle flow */
+    .em-hero { padding: 96px 24px 64px; border-bottom: 1px dashed var(--em-rule-strong); }
+    .em-hero-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 64px; max-width: var(--max-width); margin: 0 auto; align-items: center; }
+    .em-tag { display: inline-block; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); padding-bottom: 4px; border-bottom: 1.5px solid var(--accent); }
+    .em-hero h1 { font-size: clamp(36px, 4.4vw, 56px); font-weight: 700; letter-spacing: -0.025em; margin: 24px 0 20px; line-height: 1.08; }
+    .em-hero p.sub { font-size: 18px; color: var(--em-ink-soft); max-width: 540px; margin-bottom: 32px; }
+
+    /* Stats inline */
+    .em-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 32px; border-top: 1px solid var(--em-ink); }
+    .em-stats-grid > div { padding: 16px 16px 16px 0; border-right: 1px dashed var(--em-rule); }
+    .em-stats-grid > div:last-child { border-right: none; padding-right: 0; padding-left: 16px; }
+    .em-stats-grid > div:nth-child(2) { padding-left: 16px; }
+    .em-stat-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--em-ink-soft); }
+    .em-stat-val { font-family: var(--font-mono); font-size: 28px; font-weight: 700; color: var(--accent); letter-spacing: -0.01em; margin-top: 8px; line-height: 1; }
+    .em-stat-val .sub { color: var(--em-ink-soft); font-size: 13px; font-weight: 400; margin-top: 4px; display: block; }
+
+    /* Lifecycle flow diagram - blueprint feel */
+    .lifecycle-flow { background: var(--em-paper); border: 1px solid var(--em-rule-strong); padding: 28px; position: relative; box-shadow: 0 8px 24px rgba(28, 20, 16, 0.06); }
+    .lifecycle-flow::before { content: ""; position: absolute; top: 14px; left: 14px; right: 14px; bottom: 14px; border: 1px dashed var(--em-rule); pointer-events: none; }
+    .lifecycle-flow-title { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--em-ink-soft); padding-bottom: 12px; border-bottom: 1px solid var(--em-ink); margin-bottom: 24px; display: flex; justify-content: space-between; }
+
+    .flow-row { display: grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px dashed var(--em-rule); position: relative; }
+    .flow-row:first-of-type { border-top: none; padding-top: 0; }
+    .flow-stage-label { font-family: var(--font-mono); font-size: 11px; color: var(--em-ink-soft); letter-spacing: 0.06em; text-transform: uppercase; padding-right: 12px; border-right: 1px solid var(--accent); text-align: right; line-height: 1.3; }
+    .flow-stage-label strong { color: var(--accent); display: block; font-size: 13px; }
+    .flow-nodes { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .flow-node { background: var(--em-paper); border: 1.5px solid var(--em-rule-strong); padding: 8px 12px; border-radius: 6px; font-size: 12px; line-height: 1.3; font-family: var(--font-mono); position: relative; }
+    .flow-node strong { color: var(--accent); font-weight: 600; display: block; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 2px; }
+    .flow-node.active { border-color: var(--accent); background: var(--accent-soft); }
+    .flow-node.condition { background: var(--em-paper-2); border-style: dashed; font-style: italic; }
+    .flow-arrow { color: var(--accent); font-family: var(--font-mono); font-size: 14px; font-weight: 700; }
+
+    /* Section base */
+    .em-section { padding: 96px 24px; }
+    .em-section-inner { max-width: var(--max-width); margin: 0 auto; }
+    .em-section-num { display: inline-block; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; color: var(--accent); text-transform: uppercase; margin-bottom: 16px; padding: 4px 10px; border: 1px solid var(--accent); border-radius: 2px; }
+    .em-section h2 { font-size: clamp(30px, 3.5vw, 42px); font-weight: 700; letter-spacing: -0.02em; max-width: 820px; margin-bottom: 14px; }
+    .em-section p.lead { font-size: 18px; color: var(--em-ink-soft); max-width: 720px; }
+
+    /* Field notes — blueprint annotation style */
+    .field-note { font-family: var(--font-mono); background: var(--em-paper-2); border: 1px dashed var(--em-rule-strong); padding: 18px 22px; margin: 28px 0; font-size: 13px; line-height: 1.7; color: var(--em-ink); position: relative; }
+    .field-note::before { content: "✎"; position: absolute; top: -10px; left: 18px; background: var(--accent); color: white; padding: 4px 10px; font-size: 12px; }
+    .field-note-label { display: block; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 8px; margin-left: 32px; }
+    .field-note strong { color: var(--em-ink); font-weight: 700; }
+    body.hide-anno .field-note { display: none; }
+
+    /* Strategies — schematic frameworks */
+    .em-strat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 40px; }
+    .em-strat-card { background: var(--em-paper); border: 1px solid var(--em-rule-strong); padding: 28px; position: relative; }
+    .em-strat-tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase; padding: 2px 0; margin-bottom: 10px; font-weight: 700; }
+    .em-strat-card h3 { font-size: 22px; margin-bottom: 12px; font-weight: 700; letter-spacing: -0.015em; }
+    .em-strat-card p.desc { color: var(--em-ink-soft); font-size: 15px; line-height: 1.55; }
+
+    /* Deliverability visual */
+    .deliverability-visual { margin-top: 18px; padding: 16px; background: var(--em-paper-2); border: 1px dashed var(--em-rule-strong); font-family: var(--font-mono); font-size: 11px; }
+    .del-row { display: grid; grid-template-columns: 110px 1fr 50px; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--em-rule); align-items: center; }
+    .del-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .del-row:first-of-type { padding-top: 0; }
+    .del-key { color: var(--em-ink-soft); letter-spacing: 0.04em; }
+    .del-bar { background: var(--em-paper); height: 10px; border-radius: 2px; overflow: hidden; border: 1px solid var(--em-rule); }
+    .del-bar-fill { height: 100%; background: var(--accent); }
+    .del-bar-fill.green { background: #16a34a; }
+    .del-bar-fill.red { background: #dc2626; }
+    .del-val { color: var(--accent); font-weight: 700; text-align: right; }
+    .del-val.green { color: #16a34a; }
+    .del-val.red { color: #dc2626; }
+
+    /* Segmentation logic visual */
+    .segment-visual { margin-top: 18px; padding: 16px; background: var(--em-paper-2); font-family: var(--font-mono); font-size: 11px; border: 1px dashed var(--em-rule-strong); }
+    .segment-axis { display: grid; grid-template-columns: 60px 1fr; gap: 6px; align-items: center; padding: 4px 0; }
+    .segment-axis-label { color: var(--em-ink-soft); }
+    .segment-cells { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; }
+    .segment-cells > div { padding: 6px 4px; text-align: center; border-radius: 2px; font-size: 9px; line-height: 1.2; }
+    .sg-h { background: var(--em-paper); border: 1px dashed var(--em-rule-strong); color: var(--em-ink-soft); }
+    .sg-0 { background: #f5f1e8; color: var(--em-ink-soft); }
+    .sg-1 { background: #fed7aa; color: var(--accent); }
+    .sg-2 { background: #fb923c; color: white; }
+    .sg-3 { background: #c2410c; color: white; font-weight: 700; }
+
+    /* Flow architecture visual */
+    .flow-arch-visual { margin-top: 18px; padding: 18px; background: var(--em-paper-2); border: 1px dashed var(--em-rule-strong); font-family: var(--font-mono); font-size: 11px; color: var(--em-ink-soft); line-height: 1.8; }
+    .flow-arch-visual .arch-line { padding: 2px 0; }
+    .flow-arch-visual .arch-key { color: var(--accent); font-weight: 700; }
+    .flow-arch-visual .arch-indent-1 { padding-left: 16px; }
+    .flow-arch-visual .arch-indent-2 { padding-left: 32px; }
+
+    /* Lifecycle map visual */
+    .lifecycle-map { margin-top: 18px; padding: 18px; background: var(--em-paper-2); border: 1px dashed var(--em-rule-strong); }
+    .lifecycle-stage { display: grid; grid-template-columns: 100px 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--em-rule); align-items: center; font-family: var(--font-mono); font-size: 11px; }
+    .lifecycle-stage:last-child { border-bottom: none; padding-bottom: 0; }
+    .lifecycle-stage:first-of-type { padding-top: 0; }
+    .lifecycle-stage-name { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .lifecycle-stage-flows { display: flex; gap: 6px; flex-wrap: wrap; }
+    .lifecycle-flow-pill { background: var(--em-paper); border: 1px solid var(--em-rule-strong); padding: 3px 8px; border-radius: 4px; font-size: 10px; color: var(--em-ink-soft); }
+    .lifecycle-flow-pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+    /* Analytics — cohort + dashboards */
+    .em-analytics-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; margin-top: 40px; }
+    .em-analytics-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+    .em-anlt-card { background: var(--em-paper); border: 1px solid var(--em-rule-strong); padding: 24px; }
+    .em-anlt-header { font-family: var(--font-mono); font-size: 11px; color: var(--em-ink-soft); letter-spacing: 0.1em; text-transform: uppercase; padding-bottom: 12px; border-bottom: 1.5px solid var(--em-ink); margin-bottom: 16px; display: flex; justify-content: space-between; }
+
+    .cohort-table { display: grid; grid-template-columns: 90px repeat(6, 1fr); gap: 2px; font-family: var(--font-mono); font-size: 11px; }
+    .cohort-cell { padding: 10px 6px; text-align: center; border-radius: 2px; }
+    .cohort-cell.head { background: var(--em-paper-2); color: var(--em-ink-soft); font-size: 10px; letter-spacing: 0.06em; font-weight: 600; }
+    .cohort-cell.label { background: var(--em-paper-2); color: var(--em-ink-soft); text-align: left; padding-left: 8px; font-size: 10px; letter-spacing: 0.06em; }
+    .cohort-cell.c0 { background: #fff7ed; color: var(--em-ink); }
+    .cohort-cell.c1 { background: #fed7aa; color: var(--accent); }
+    .cohort-cell.c2 { background: #fb923c; color: white; }
+    .cohort-cell.c3 { background: #c2410c; color: white; font-weight: 700; }
+    .cohort-cell.empty { background: var(--em-paper-2); color: var(--em-rule); }
+
+    .flow-perf-row { display: grid; grid-template-columns: 1fr auto; padding: 12px 0; border-bottom: 1px dashed var(--em-rule); font-family: var(--font-mono); font-size: 12px; align-items: center; }
+    .flow-perf-row:last-child { border-bottom: none; }
+    .flow-perf-row:first-of-type { padding-top: 0; }
+    .flow-perf-name { color: var(--em-ink); font-weight: 600; }
+    .flow-perf-name small { color: var(--em-ink-soft); font-weight: 400; display: block; font-size: 10px; margin-top: 2px; }
+    .flow-perf-val { color: var(--accent); font-weight: 700; text-align: right; font-size: 14px; }
+
+    /* Case studies — schematic */
+    .em-case { background: var(--em-paper); border: 1px solid var(--em-rule-strong); padding: 36px; margin-bottom: 28px; position: relative; }
+    .em-case::before { content: ""; position: absolute; top: 16px; left: 16px; right: 16px; height: 1px; background: var(--em-rule); }
+    .em-case-head { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1.5px solid var(--em-ink); }
+    .em-case-tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase; margin-bottom: 6px; }
+    .em-case-headline { font-size: 24px; font-weight: 700; letter-spacing: -0.015em; max-width: 720px; line-height: 1.25; }
+    .em-case-metrics { display: flex; gap: 0; }
+    .em-case-metric { padding: 0 16px; text-align: right; border-left: 1px solid var(--em-rule); }
+    .em-case-metric:first-child { border-left: none; }
+    .em-case-metric-val { font-family: var(--font-mono); font-size: 24px; font-weight: 700; color: var(--accent); line-height: 1; }
+    .em-case-metric-label { font-family: var(--font-mono); font-size: 9px; color: var(--em-ink-soft); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 6px; }
+
+    .em-case-body { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 24px; }
+    .em-case-body h4 { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--em-ink-soft); margin-bottom: 8px; }
+    .em-case-body p { font-size: 14px; line-height: 1.65; color: var(--em-ink); margin-bottom: 14px; }
+
+    /* Before/after flow visual */
+    .ba-visual { background: var(--em-paper-2); border: 1px dashed var(--em-rule-strong); padding: 16px; font-family: var(--font-mono); font-size: 11px; }
+    .ba-side { padding: 10px 0; }
+    .ba-side:first-child { border-bottom: 1px dashed var(--em-rule-strong); }
+    .ba-side-label { color: var(--em-ink-soft); letter-spacing: 0.1em; text-transform: uppercase; font-size: 10px; margin-bottom: 8px; font-weight: 700; }
+    .ba-side-label.before { color: #b45309; }
+    .ba-side-label.after { color: #16a34a; }
+    .ba-side-flows { display: flex; gap: 6px; flex-wrap: wrap; }
+    .ba-flow-tag { background: var(--em-paper); border: 1px solid var(--em-rule-strong); padding: 4px 8px; border-radius: 3px; font-size: 10px; }
+    .ba-flow-tag.add { background: #dcfce7; border-color: #16a34a; color: #166534; }
+    .ba-flow-tag.kept { background: var(--em-paper); }
+
+    /* Stack — grouped */
+    .em-stack-group { padding: 18px 0; border-top: 1px dashed var(--em-rule-strong); display: grid; grid-template-columns: 200px 1fr; gap: 32px; align-items: start; }
+    .em-stack-group:first-child { border-top: 1.5px solid var(--em-ink); }
+    .em-stack-group:last-child { border-bottom: 1.5px solid var(--em-ink); }
+    .em-stack-label { font-family: var(--font-mono); font-size: 11px; color: var(--em-ink-soft); letter-spacing: 0.1em; text-transform: uppercase; padding-top: 4px; }
+    .em-stack-label strong { color: var(--accent); display: block; font-size: 13px; margin-bottom: 4px; }
+    .em-stack-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .em-stack-pill { background: var(--em-paper-2); border: 1px solid var(--em-rule-strong); padding: 6px 12px; border-radius: 3px; font-size: 13px; font-family: var(--font-mono); }
+    .em-stack-pill.primary { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+    /* Engagement spec table */
+    .em-engage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 32px; border: 1.5px solid var(--em-ink); }
+    .em-pkg { padding: 32px; border-right: 1px solid var(--em-rule-strong); position: relative; background: var(--em-paper); }
+    .em-pkg:last-child { border-right: none; }
+    .em-pkg.featured { background: var(--accent-soft); }
+    .em-pkg.featured::before { content: "MOST ENGAGEMENTS"; position: absolute; top: -1px; left: -1px; right: -1px; background: var(--accent); color: white; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; padding: 4px 12px; text-align: center; font-weight: 700; }
+    .em-pkg.featured { padding-top: 48px; }
+    .em-pkg-spec { font-family: var(--font-mono); font-size: 11px; color: var(--em-ink-soft); letter-spacing: 0.08em; text-transform: uppercase; }
+    .em-pkg-name { font-size: 22px; font-weight: 700; margin: 8px 0 6px; }
+    .em-pkg-price { font-family: var(--font-mono); font-size: 28px; font-weight: 700; color: var(--accent); margin: 10px 0; }
+    .em-pkg-price small { font-size: 12px; color: var(--em-ink-soft); font-weight: 400; }
+    .em-pkg p.desc { font-size: 13px; color: var(--em-ink-soft); margin-bottom: 16px; line-height: 1.5; }
+    .em-pkg ul { list-style: none; font-family: var(--font-mono); font-size: 12px; }
+    .em-pkg li { padding: 8px 0; border-bottom: 1px dashed var(--em-rule); }
+    .em-pkg li::before { content: "▢ "; color: var(--accent); }
+
+    @media (max-width: 960px) {
+      .em-hero-grid, .em-strat-grid, .em-analytics-grid, .em-analytics-grid-2, .em-case-head, .em-case-body, .em-stack-group, .em-engage-grid { grid-template-columns: 1fr; }
+      .em-stats-grid > div { padding: 16px 0 !important; border-right: none !important; border-bottom: 1px dashed var(--em-rule); }
+      .em-engage-grid { border: none; }
+      .em-pkg { border: 1.5px solid var(--em-ink); margin-bottom: 12px; }
+      .em-case-metrics { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body data-discipline="email">
+
+
+<div class="site-strip">
+  <div class="site-strip-inner">
+    <div class="site-strip-brand">
+      <span class="site-strip-mark">S</span>
+      <span>Seighton <small>&middot; multi-discipline operator</small></span>
+    </div>
+    <nav class="site-strip-nav">
+      <a href="index.html" data-page="home">Home</a>
+      <a href="01-seo-specialist.html" data-page="seo">SEO</a>
+      <a href="02-content-marketing.html" data-page="content">Content</a>
+      <a href="03-social-media.html" data-page="social">Social</a>
+      <a href="04-paid-media.html" data-page="paid">Paid</a>
+      <a href="05-email-marketing.html" data-page="email" class="active">Email</a>
+      <a href="06-graphic-design.html" data-page="design">Design</a>
+      <a href="07-video-editing.html" data-page="video">Video</a>
+    </nav>
+    <div class="site-strip-tag">v1 &middot; 2026</div>
+  </div>
+</div>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="topnav-brand">
+      <span class="topnav-brand-mark">S</span>
+      <span>Seighton <span style="color: var(--em-ink-soft); font-weight: 400;">/ lifecycle operator</span></span>
+    </div>
+    <div class="topnav-links">
+      <a href="#strategies">Strategies</a>
+      <a href="#analytics">Analytics</a>
+      <a href="#engagements">Engagements</a>
+      <a href="#stack">Stack</a>
+      <a href="#about">About</a>
+    </div>
+    <div class="topnav-actions">
+      <button class="btn-anno-toggle" type="button">Hide notes</button>
+      <a href="#cta" class="btn btn-primary" style="padding: 8px 14px; font-size: 13px; background: var(--accent);">Request flow audit</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO — schematic with lifecycle flow as visual
+     ============================================================ -->
+<section class="em-hero">
+  <div class="em-hero-grid">
+    <div>
+      <span class="em-tag">Email + lifecycle · DTC + B2B · 25k+ subs</span>
+      <h1>I turn email lists into the most profitable channel in your stack.</h1>
+      <p class="sub">For DTC and B2B teams leaving revenue on the table because flows are stale, segmentation is broken, or deliverability is silently eroding. I run lifecycle as a system, not a newsletter calendar.</p>
+
+      <div class="em-stats-grid">
+        <div>
+          <div class="em-stat-label">Lifetime email revenue managed</div>
+          <div class="em-stat-val">$120M<span class="sub">across 32 programs</span></div>
+        </div>
+        <div>
+          <div class="em-stat-label">Median email share-of-revenue lift</div>
+          <div class="em-stat-val">+22pts<span class="sub">12 → 34% typical</span></div>
+        </div>
+        <div>
+          <div class="em-stat-label">Engagement cap, concurrent</div>
+          <div class="em-stat-val">4<span class="sub">no junior handoffs</span></div>
+        </div>
+      </div>
+
+      <div style="margin-top: 32px; display: flex; gap: 12px;">
+        <a href="#cta" class="btn btn-primary" style="background: var(--accent);">Request flow audit &rarr;</a>
+        <a href="#strategies" class="btn btn-secondary">See the architecture</a>
+      </div>
+    </div>
+
+    <!-- Lifecycle flow as hero visual -->
+    <div>
+      <div class="lifecycle-flow">
+        <div class="lifecycle-flow-title">
+          <span>LIFECYCLE ARCHITECTURE · v4.2</span>
+          <span>DTC TEMPLATE · 14 FLOWS</span>
+        </div>
+
+        <div class="flow-row">
+          <div class="flow-stage-label"><strong>01 Acquire</strong>email capture</div>
+          <div class="flow-nodes">
+            <div class="flow-node active"><strong>Welcome</strong>3-email arc</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node condition">opens?</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node">Browse abandon</div>
+          </div>
+        </div>
+
+        <div class="flow-row">
+          <div class="flow-stage-label"><strong>02 Activate</strong>first purchase</div>
+          <div class="flow-nodes">
+            <div class="flow-node active"><strong>Cart recovery</strong>4-step</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node condition">SMS?</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node">Discount tier</div>
+          </div>
+        </div>
+
+        <div class="flow-row">
+          <div class="flow-stage-label"><strong>03 Retain</strong>post-purchase</div>
+          <div class="flow-nodes">
+            <div class="flow-node active"><strong>Post-purchase</strong>thank → ask → ed</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node">Replenishment</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node">Cross-sell</div>
+          </div>
+        </div>
+
+        <div class="flow-row">
+          <div class="flow-stage-label"><strong>04 Expand</strong>VIP loop</div>
+          <div class="flow-nodes">
+            <div class="flow-node">RFM tag</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node active"><strong>VIP early access</strong></div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node">Referral</div>
+          </div>
+        </div>
+
+        <div class="flow-row">
+          <div class="flow-stage-label"><strong>05 Recover</strong>win-back</div>
+          <div class="flow-nodes">
+            <div class="flow-node condition">90d inactive</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node active"><strong>Win-back 3-step</strong></div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node">Sunset / suppress</div>
+          </div>
+        </div>
+      </div>
+      <p style="font-family: var(--font-mono); font-size: 11px; color: var(--em-ink-soft); text-align: center; margin-top: 14px; letter-spacing: 0.06em;">
+        // SAMPLE LIFECYCLE ARCHITECTURE · KLAVIYO REFERENCE BUILD
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STRATEGIES — schematic frameworks
+     ============================================================ -->
+<section class="em-section" id="strategies">
+  <div class="em-section-inner">
+    <span class="em-section-num">01 / Strategies</span>
+    <h2>Four systems. Built once. Compound across every engagement.</h2>
+    <p class="lead">Most email work fails because it skips one of these four. Deliverability is invisible until catastrophic. Segmentation is theatrical until behavior-driven. Flow architecture is "we have a welcome email." Lifecycle mapping is a slide nobody opens.</p>
+
+    <div class="em-strat-grid">
+
+      <div class="em-strat-card">
+        <span class="em-strat-tag">// System 01</span>
+        <h3>Deliverability Foundation</h3>
+        <p class="desc">Inbox placement is the single biggest determinant of email revenue. Most operators never check it. Every engagement starts with a deliverability audit: authentication, sender reputation, list health, send-frequency posture.</p>
+        <div class="deliverability-visual">
+          <div class="del-row">
+            <span class="del-key">SPF align</span>
+            <div class="del-bar"><div class="del-bar-fill green" style="width: 100%;"></div></div>
+            <span class="del-val green">PASS</span>
+          </div>
+          <div class="del-row">
+            <span class="del-key">DKIM align</span>
+            <div class="del-bar"><div class="del-bar-fill green" style="width: 100%;"></div></div>
+            <span class="del-val green">PASS</span>
+          </div>
+          <div class="del-row">
+            <span class="del-key">DMARC policy</span>
+            <div class="del-bar"><div class="del-bar-fill red" style="width: 35%;"></div></div>
+            <span class="del-val red">p=none</span>
+          </div>
+          <div class="del-row">
+            <span class="del-key">Gmail inbox %</span>
+            <div class="del-bar"><div class="del-bar-fill" style="width: 88%;"></div></div>
+            <span class="del-val">88%</span>
+          </div>
+          <div class="del-row">
+            <span class="del-key">BIMI eligible</span>
+            <div class="del-bar"><div class="del-bar-fill red" style="width: 20%;"></div></div>
+            <span class="del-val red">NO</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="em-strat-card">
+        <span class="em-strat-tag">// System 02</span>
+        <h3>Segmentation Logic</h3>
+        <p class="desc">RFM × product affinity × lifecycle stage. The matrix below classifies every subscriber into one of fifteen segments. Every flow targets specific segments, not "everyone who hasn't bought in 30 days."</p>
+        <div class="segment-visual">
+          <div class="segment-axis">
+            <span class="segment-axis-label"></span>
+            <div class="segment-cells">
+              <div class="sg-h">Never bought</div>
+              <div class="sg-h">1 order</div>
+              <div class="sg-h">2-3 orders</div>
+              <div class="sg-h">4-5 orders</div>
+              <div class="sg-h">VIP</div>
+            </div>
+          </div>
+          <div class="segment-axis">
+            <span class="segment-axis-label">&lt;7d</span>
+            <div class="segment-cells">
+              <div class="sg-1">welcome</div>
+              <div class="sg-2">post-pur</div>
+              <div class="sg-3">cross-sell</div>
+              <div class="sg-3">VIP</div>
+              <div class="sg-3">VIP+</div>
+            </div>
+          </div>
+          <div class="segment-axis">
+            <span class="segment-axis-label">7-30d</span>
+            <div class="segment-cells">
+              <div class="sg-1">nurture</div>
+              <div class="sg-1">replenish</div>
+              <div class="sg-2">cross-sell</div>
+              <div class="sg-2">cross-sell+</div>
+              <div class="sg-3">early access</div>
+            </div>
+          </div>
+          <div class="segment-axis">
+            <span class="segment-axis-label">30-90d</span>
+            <div class="segment-cells">
+              <div class="sg-0">cold</div>
+              <div class="sg-1">replenish</div>
+              <div class="sg-1">reactivate</div>
+              <div class="sg-2">reactivate+</div>
+              <div class="sg-2">VIP nudge</div>
+            </div>
+          </div>
+          <div class="segment-axis">
+            <span class="segment-axis-label">90+d</span>
+            <div class="segment-cells">
+              <div class="sg-0">sunset</div>
+              <div class="sg-0">win-back</div>
+              <div class="sg-0">win-back</div>
+              <div class="sg-1">reactivate</div>
+              <div class="sg-1">recover</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="em-strat-card">
+        <span class="em-strat-tag">// System 03</span>
+        <h3>Flow Architecture</h3>
+        <p class="desc">12 to 18 lifecycle flows, each with a stated job, measurable KPI, and kill rule. The list below is the standard DTC starting kit. B2B PLG looks different but follows the same architecture pattern.</p>
+        <div class="flow-arch-visual">
+          <div class="arch-line"><span class="arch-key">▸ Pre-purchase</span></div>
+          <div class="arch-line arch-indent-1">└ Welcome / list onboarding</div>
+          <div class="arch-line arch-indent-1">└ Browse abandonment</div>
+          <div class="arch-line arch-indent-1">└ Cart abandonment</div>
+          <div class="arch-line arch-indent-1">└ Checkout abandonment</div>
+          <div class="arch-line"><span class="arch-key">▸ Post-purchase</span></div>
+          <div class="arch-line arch-indent-1">└ Thank-you + order education</div>
+          <div class="arch-line arch-indent-1">└ Replenishment (product-specific timing)</div>
+          <div class="arch-line arch-indent-1">└ Review request (Loox / Yotpo)</div>
+          <div class="arch-line arch-indent-1">└ Cross-sell (affinity-based)</div>
+          <div class="arch-line"><span class="arch-key">▸ Retention</span></div>
+          <div class="arch-line arch-indent-1">└ VIP onboarding + perks</div>
+          <div class="arch-line arch-indent-1">└ Win-back 90-day</div>
+          <div class="arch-line arch-indent-1">└ Sunset / suppression</div>
+          <div class="arch-line arch-indent-1">└ Birthday / anniversary</div>
+        </div>
+      </div>
+
+      <div class="em-strat-card">
+        <span class="em-strat-tag">// System 04</span>
+        <h3>Lifecycle Mapping</h3>
+        <p class="desc">Every flow is mapped to a lifecycle stage, and every lifecycle stage has a primary KPI. If a flow does not have a stated job in the lifecycle, it does not exist in the system. Hand-built spreadsheet flows die in 6 months.</p>
+        <div class="lifecycle-map">
+          <div class="lifecycle-stage">
+            <span class="lifecycle-stage-name">Acquire</span>
+            <div class="lifecycle-stage-flows">
+              <span class="lifecycle-flow-pill active">Welcome</span>
+              <span class="lifecycle-flow-pill">Browse abandon</span>
+              <span class="lifecycle-flow-pill">Pop-up tier</span>
+            </div>
+          </div>
+          <div class="lifecycle-stage">
+            <span class="lifecycle-stage-name">Activate</span>
+            <div class="lifecycle-stage-flows">
+              <span class="lifecycle-flow-pill active">Cart recovery</span>
+              <span class="lifecycle-flow-pill">Discount tier</span>
+              <span class="lifecycle-flow-pill">Free-trial nudge</span>
+            </div>
+          </div>
+          <div class="lifecycle-stage">
+            <span class="lifecycle-stage-name">Retain</span>
+            <div class="lifecycle-stage-flows">
+              <span class="lifecycle-flow-pill active">Post-purchase</span>
+              <span class="lifecycle-flow-pill active">Replenishment</span>
+              <span class="lifecycle-flow-pill">Cross-sell</span>
+            </div>
+          </div>
+          <div class="lifecycle-stage">
+            <span class="lifecycle-stage-name">Expand</span>
+            <div class="lifecycle-stage-flows">
+              <span class="lifecycle-flow-pill active">VIP loop</span>
+              <span class="lifecycle-flow-pill">Referral</span>
+              <span class="lifecycle-flow-pill">Birthday</span>
+            </div>
+          </div>
+          <div class="lifecycle-stage">
+            <span class="lifecycle-stage-name">Recover</span>
+            <div class="lifecycle-stage-flows">
+              <span class="lifecycle-flow-pill active">Win-back</span>
+              <span class="lifecycle-flow-pill">Sunset</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="field-note">
+      <span class="field-note-label">DEL.04 · Deliverability rescue · week 2</span>
+      <strong>Inbox placement was 51% at Gmail. Brand thought it was a creative problem.</strong><br><br>
+      Day 04: pulled 90 days of send history. send-to-engagement ratio had crossed 0.8 (Gmail's silent demotion threshold) on day 47 of the prior quarter.<br>
+      Day 06: sunset 35% of list. low-engagement, never-opened. tight acquisition rules going forward.<br>
+      Day 09: cut send frequency 40% for 6 weeks to rebuild reputation.<br>
+      Week 08: Gmail placement back to 92%. revenue followed.<br><br>
+      <strong>The brand had no idea this was happening.</strong> Klaviyo dashboards don't surface it. Most agencies don't check.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ANALYTICS — cohort + flow performance
+     ============================================================ -->
+<section class="em-section" style="background: var(--em-paper-2);" id="analytics">
+  <div class="em-section-inner">
+    <span class="em-section-num">02 / Analytics</span>
+    <h2>Cohort thinking. Not campaign thinking.</h2>
+    <p class="lead">Most email reports show "this campaign got X opens." Useless. Real email reporting tracks revenue contribution per subscriber, by cohort, over time.</p>
+
+    <div class="em-analytics-grid">
+
+      <div class="em-anlt-card">
+        <div class="em-anlt-header">
+          <span>Cohort revenue contribution &middot; first 6 months</span>
+          <span>D90 / SUBSCRIBER</span>
+        </div>
+        <div class="cohort-table">
+          <div class="cohort-cell head"></div>
+          <div class="cohort-cell head">M01</div>
+          <div class="cohort-cell head">M02</div>
+          <div class="cohort-cell head">M03</div>
+          <div class="cohort-cell head">M04</div>
+          <div class="cohort-cell head">M05</div>
+          <div class="cohort-cell head">M06</div>
+
+          <div class="cohort-cell label">Jan-26</div>
+          <div class="cohort-cell c0">$4.10</div>
+          <div class="cohort-cell c1">$7.20</div>
+          <div class="cohort-cell c2">$11.40</div>
+          <div class="cohort-cell c2">$14.10</div>
+          <div class="cohort-cell c3">$18.40</div>
+          <div class="cohort-cell c3">$21.20</div>
+
+          <div class="cohort-cell label">Feb-26</div>
+          <div class="cohort-cell c0">$3.80</div>
+          <div class="cohort-cell c1">$8.10</div>
+          <div class="cohort-cell c2">$12.80</div>
+          <div class="cohort-cell c3">$16.40</div>
+          <div class="cohort-cell c3">$19.80</div>
+          <div class="cohort-cell empty">—</div>
+
+          <div class="cohort-cell label">Mar-26</div>
+          <div class="cohort-cell c0">$4.40</div>
+          <div class="cohort-cell c1">$9.20</div>
+          <div class="cohort-cell c2">$14.10</div>
+          <div class="cohort-cell c3">$18.80</div>
+          <div class="cohort-cell empty">—</div>
+          <div class="cohort-cell empty">—</div>
+
+          <div class="cohort-cell label">Apr-26</div>
+          <div class="cohort-cell c0">$5.20</div>
+          <div class="cohort-cell c1">$10.80</div>
+          <div class="cohort-cell c2">$16.40</div>
+          <div class="cohort-cell empty">—</div>
+          <div class="cohort-cell empty">—</div>
+          <div class="cohort-cell empty">—</div>
+
+          <div class="cohort-cell label">May-26</div>
+          <div class="cohort-cell c0">$6.10</div>
+          <div class="cohort-cell c1">$11.40</div>
+          <div class="cohort-cell empty">—</div>
+          <div class="cohort-cell empty">—</div>
+          <div class="cohort-cell empty">—</div>
+          <div class="cohort-cell empty">—</div>
+        </div>
+        <p style="font-family: var(--font-mono); font-size: 11px; color: var(--em-ink-soft); margin-top: 14px;">// Newer cohorts compound faster because the lifecycle architecture stabilized in M2. Cohort-on-cohort improvement is the real KPI.</p>
+      </div>
+
+      <div class="em-anlt-card">
+        <div class="em-anlt-header">
+          <span>Email as % of total revenue</span>
+          <span>12-month trend</span>
+        </div>
+        <div style="font-family: var(--font-mono); padding: 8px 0;">
+          <div style="font-size: 56px; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 8px;">34%</div>
+          <div style="color: var(--em-ink-soft); font-size: 13px;">Up from 12% at intake. Industry "good" is 20-25%.</div>
+        </div>
+        <div style="margin-top: 20px;">
+          <div class="del-row"><span class="del-key">M01 intake</span><div class="del-bar"><div class="del-bar-fill" style="width: 12%;"></div></div><span class="del-val">12%</span></div>
+          <div class="del-row"><span class="del-key">M03</span><div class="del-bar"><div class="del-bar-fill" style="width: 18%;"></div></div><span class="del-val">18%</span></div>
+          <div class="del-row"><span class="del-key">M06</span><div class="del-bar"><div class="del-bar-fill" style="width: 24%;"></div></div><span class="del-val">24%</span></div>
+          <div class="del-row"><span class="del-key">M09</span><div class="del-bar"><div class="del-bar-fill" style="width: 30%;"></div></div><span class="del-val">30%</span></div>
+          <div class="del-row"><span class="del-key">M12</span><div class="del-bar"><div class="del-bar-fill green" style="width: 34%;"></div></div><span class="del-val green">34%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="em-analytics-grid-2">
+      <div class="em-anlt-card">
+        <div class="em-anlt-header">
+          <span>Top flows by revenue contribution</span>
+          <span>30d · KLAVIYO</span>
+        </div>
+        <div class="flow-perf-row">
+          <span class="flow-perf-name">Cart abandonment<small>4-step · 18% open · 6.4% CTR</small></span>
+          <span class="flow-perf-val">$184k</span>
+        </div>
+        <div class="flow-perf-row">
+          <span class="flow-perf-name">Post-purchase education<small>5-email · 42% open · 9.2% CTR</small></span>
+          <span class="flow-perf-val">$98k</span>
+        </div>
+        <div class="flow-perf-row">
+          <span class="flow-perf-name">Welcome arc<small>3-step · 58% open · 14.1% CTR</small></span>
+          <span class="flow-perf-val">$74k</span>
+        </div>
+        <div class="flow-perf-row">
+          <span class="flow-perf-name">Replenishment<small>product-timed · 38% open · 7.8% CTR</small></span>
+          <span class="flow-perf-val">$62k</span>
+        </div>
+        <div class="flow-perf-row">
+          <span class="flow-perf-name">VIP loop<small>tier-based · 71% open · 19.4% CTR</small></span>
+          <span class="flow-perf-val">$54k</span>
+        </div>
+      </div>
+
+      <div class="em-anlt-card">
+        <div class="em-anlt-header">
+          <span>List health metrics</span>
+          <span>WEEKLY</span>
+        </div>
+        <div class="del-row" style="padding-top: 0;">
+          <span class="del-key">Active engagers (60d)</span>
+          <div class="del-bar"><div class="del-bar-fill green" style="width: 74%;"></div></div>
+          <span class="del-val green">74%</span>
+        </div>
+        <div class="del-row">
+          <span class="del-key">Inbox placement (Gmail)</span>
+          <div class="del-bar"><div class="del-bar-fill green" style="width: 92%;"></div></div>
+          <span class="del-val green">92%</span>
+        </div>
+        <div class="del-row">
+          <span class="del-key">Spam complaint rate</span>
+          <div class="del-bar"><div class="del-bar-fill green" style="width: 4%;"></div></div>
+          <span class="del-val green">0.04%</span>
+        </div>
+        <div class="del-row">
+          <span class="del-key">Unsubscribe rate</span>
+          <div class="del-bar"><div class="del-bar-fill" style="width: 16%;"></div></div>
+          <span class="del-val">0.16%</span>
+        </div>
+        <div class="del-row">
+          <span class="del-key">Bounce rate</span>
+          <div class="del-bar"><div class="del-bar-fill green" style="width: 2%;"></div></div>
+          <span class="del-val green">0.02%</span>
+        </div>
+        <p style="font-family: var(--font-mono); font-size: 11px; color: var(--em-ink-soft); margin-top: 14px;">// Active engagers is the metric that matters. Everything else is downstream.</p>
+      </div>
+    </div>
+
+    <div class="field-note">
+      <span class="field-note-label">REP.02 · The metric I report first now</span>
+      <strong>For 6 years I led monthly reports with open rate. Wrong number.</strong><br><br>
+      The number that drives the budget conversation is email-as-percentage-of-total-revenue. When the skincare client's CFO saw that number cross 25%, the conversation about "should we be sending more email" disappeared.<br><br>
+      <strong>One number, on the first page, every month.</strong> The rest is reference. The shift cut my reporting time in half and tripled CFO read-through.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CASE STUDIES — schematic before/after
+     ============================================================ -->
+<section class="em-section">
+  <div class="em-section-inner">
+    <span class="em-section-num">03 / Engagements</span>
+    <h2>Three lifecycle programs. Three different starting states.</h2>
+    <p class="lead">Full decks available under NDA. Below: the architecture, the intervention, the outcome.</p>
+
+    <div class="em-case">
+      <div class="em-case-head">
+        <div>
+          <div class="em-case-tag">// DTC · premium home goods · $40M ARR · 12-month engagement</div>
+          <h3 class="em-case-headline">Took email from 12% of revenue to 34% in 10 months, with half the send volume.</h3>
+        </div>
+        <div class="em-case-metrics">
+          <div class="em-case-metric"><div class="em-case-metric-val">12 → 34%</div><div class="em-case-metric-label">share of revenue</div></div>
+          <div class="em-case-metric"><div class="em-case-metric-val">+$3.2M</div><div class="em-case-metric-label">incremental, 12mo</div></div>
+          <div class="em-case-metric"><div class="em-case-metric-val">−50%</div><div class="em-case-metric-label">send volume</div></div>
+        </div>
+      </div>
+      <div class="em-case-body">
+        <div>
+          <h4>// Diagnosis</h4>
+          <p>110k-subscriber list, excellent product, near-non-existent flow library. Every revenue email was a manually-built broadcast. Unsubscribe rate creeping up because the brand was emailing the same list the same way every week.</p>
+          <h4>// Intervention</h4>
+          <p>Halved broadcasts. Fourteen-folded flows. Built 14 lifecycle automations covering welcome, browse abandon, cart, post-purchase, replenishment, win-back, VIP, referral, birthday. Segmented by RFM and product affinity.</p>
+          <h4>// Outcome</h4>
+          <p>Within 6 months, automations were 71% of email revenue. Broadcasts halved but generated more revenue because they hit cleaner segments. Total email revenue grew 280% while send volume dropped by half.</p>
+        </div>
+        <div class="ba-visual">
+          <div class="ba-side">
+            <div class="ba-side-label before">// BEFORE · INTAKE</div>
+            <div class="ba-side-flows">
+              <span class="ba-flow-tag">Welcome (1)</span>
+              <span class="ba-flow-tag">Cart abandon (basic)</span>
+              <span class="ba-flow-tag">8 broadcasts / mo</span>
+            </div>
+          </div>
+          <div class="ba-side">
+            <div class="ba-side-label after">// AFTER · M10</div>
+            <div class="ba-side-flows">
+              <span class="ba-flow-tag kept">Welcome (3-step)</span>
+              <span class="ba-flow-tag kept">Cart abandon (4-step)</span>
+              <span class="ba-flow-tag add">+ Browse abandon</span>
+              <span class="ba-flow-tag add">+ Checkout abandon</span>
+              <span class="ba-flow-tag add">+ Post-purchase ed</span>
+              <span class="ba-flow-tag add">+ Replenishment</span>
+              <span class="ba-flow-tag add">+ Review request</span>
+              <span class="ba-flow-tag add">+ Cross-sell</span>
+              <span class="ba-flow-tag add">+ VIP onboard</span>
+              <span class="ba-flow-tag add">+ VIP perks</span>
+              <span class="ba-flow-tag add">+ Referral</span>
+              <span class="ba-flow-tag add">+ Win-back 90d</span>
+              <span class="ba-flow-tag add">+ Sunset</span>
+              <span class="ba-flow-tag add">+ Birthday</span>
+              <span class="ba-flow-tag">4 broadcasts / mo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="field-note" style="margin-top: 24px;">
+        <span class="field-note-label">UNLK.01 · The moment it turned</span>
+        Month 5, the head of growth told me she felt "weird" sending less than the team used to. Then I showed her the cohort chart: month-5 cohort was already outperforming month-1 cohort by 2.4x on subscriber LTV. The unlock was not adding flows, it was <strong>retiring the broadcast cadence</strong> the team thought was the program. The flows were already doing the work.
+      </div>
+    </div>
+
+    <div class="em-case">
+      <div class="em-case-head">
+        <div>
+          <div class="em-case-tag">// DTC · beauty · 220k subs · DELIVERABILITY RESCUE</div>
+          <h3 class="em-case-headline">Recovered $400k/month in lost email revenue after a deliverability collapse.</h3>
+        </div>
+        <div class="em-case-metrics">
+          <div class="em-case-metric"><div class="em-case-metric-val">51 → 92%</div><div class="em-case-metric-label">Gmail inbox</div></div>
+          <div class="em-case-metric"><div class="em-case-metric-val">$400k</div><div class="em-case-metric-label">monthly recovered</div></div>
+          <div class="em-case-metric"><div class="em-case-metric-val">8 wk</div><div class="em-case-metric-label">to full recovery</div></div>
+        </div>
+      </div>
+      <div class="em-case-body">
+        <div>
+          <h4>// Diagnosis</h4>
+          <p>Inbox placement at Gmail had dropped from 92% to 51% over 6 months. Aggressive list-building had inflated low-engagement subscribers. Send-to-spam ratio crossed threshold. Sender reputation cratered. DMARC misconfigured.</p>
+          <h4>// Intervention</h4>
+          <p>Sunset 35% of list. Tightened acquisition criteria. Fixed DMARC to p=quarantine then p=reject. Configured BIMI. Reduced send frequency 40% for 6 weeks to rebuild reputation. Daily monitoring via GlockApps + Postmaster Tools.</p>
+          <h4>// Outcome</h4>
+          <p>By week 8, Gmail placement recovered to 92%. Email revenue rebounded to pre-collapse levels and then exceeded them by 18% because the remaining list was substantially more engaged.</p>
+        </div>
+        <div class="ba-visual">
+          <div class="ba-side">
+            <div class="ba-side-label before">// BEFORE · WK 0</div>
+            <div class="ba-side-flows">
+              <span class="ba-flow-tag">Gmail inbox 51%</span>
+              <span class="ba-flow-tag">Engaged subs 28%</span>
+              <span class="ba-flow-tag">DMARC p=none</span>
+              <span class="ba-flow-tag">Frequency: high</span>
+              <span class="ba-flow-tag">Revenue: −$400k</span>
+            </div>
+          </div>
+          <div class="ba-side">
+            <div class="ba-side-label after">// AFTER · WK 8</div>
+            <div class="ba-side-flows">
+              <span class="ba-flow-tag add">Gmail inbox 92%</span>
+              <span class="ba-flow-tag add">Engaged subs 74%</span>
+              <span class="ba-flow-tag add">DMARC p=reject</span>
+              <span class="ba-flow-tag add">BIMI live</span>
+              <span class="ba-flow-tag add">Revenue: +18%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="em-case">
+      <div class="em-case-head">
+        <div>
+          <div class="em-case-tag">// B2B SaaS · Series C · PLG · 9-month engagement</div>
+          <h3 class="em-case-headline">Built the lifecycle program that converts 14% of free signups to paid within 60 days.</h3>
+        </div>
+        <div class="em-case-metrics">
+          <div class="em-case-metric"><div class="em-case-metric-val">4 → 14%</div><div class="em-case-metric-label">free → paid 60d</div></div>
+          <div class="em-case-metric"><div class="em-case-metric-val">+$1.8M</div><div class="em-case-metric-label">ARR from lifecycle</div></div>
+          <div class="em-case-metric"><div class="em-case-metric-val">11</div><div class="em-case-metric-label">PLG flows built</div></div>
+        </div>
+      </div>
+      <div class="em-case-body">
+        <div>
+          <h4>// Diagnosis</h4>
+          <p>Free signups received one onboarding email and no subsequent nudges. Activation rate (defined as completing core action in 14d) was 22%. Free-to-paid was 4%. Sales had no signal handoff from product behavior.</p>
+          <h4>// Intervention</h4>
+          <p>Mapped every product behavior to a lifecycle stage. Built flows that fired on signal: stuck in setup, completed core action, hit usage limit, abandoned upgrade page. Wired Customer.io to the data warehouse so flows fired on real-time events.</p>
+          <h4>// Outcome</h4>
+          <p>Activation rate climbed 22 → 37%. Free-to-paid conversion in first 60 days hit 14%. Sales started receiving high-quality MQLs from upgrade-page abandonment with full behavioral context attached.</p>
+        </div>
+        <div class="ba-visual">
+          <div class="ba-side">
+            <div class="ba-side-label before">// BEFORE · WK 0</div>
+            <div class="ba-side-flows">
+              <span class="ba-flow-tag">Single welcome</span>
+              <span class="ba-flow-tag">Weekly product updates</span>
+              <span class="ba-flow-tag">Activation: 22%</span>
+              <span class="ba-flow-tag">Free→paid: 4%</span>
+            </div>
+          </div>
+          <div class="ba-side">
+            <div class="ba-side-label after">// AFTER · M9</div>
+            <div class="ba-side-flows">
+              <span class="ba-flow-tag add">11 PLG flows</span>
+              <span class="ba-flow-tag add">Real-time event triggers</span>
+              <span class="ba-flow-tag add">Activation: 37%</span>
+              <span class="ba-flow-tag add">Free→paid: 14%</span>
+              <span class="ba-flow-tag add">Sales: PLG-MQL handoff</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STACK — grouped by function
+     ============================================================ -->
+<section class="em-section" style="background: var(--em-paper-2);" id="stack">
+  <div class="em-section-inner">
+    <span class="em-section-num">04 / Stack</span>
+    <h2>Platform-agnostic. Strong opinions where they matter.</h2>
+    <p class="lead">Klaviyo for most DTC. Customer.io or Iterable for B2B PLG. ActiveCampaign for SMB. HubSpot for B2B enterprise. The platform follows the problem.</p>
+
+    <div style="margin-top: 32px;">
+      <div class="em-stack-group">
+        <div class="em-stack-label"><strong>DTC ESP</strong>most engagements</div>
+        <div class="em-stack-pills">
+          <span class="em-stack-pill primary">Klaviyo</span>
+          <span class="em-stack-pill">Omnisend</span>
+          <span class="em-stack-pill">Sendlane</span>
+          <span class="em-stack-pill">Drip</span>
+        </div>
+      </div>
+      <div class="em-stack-group">
+        <div class="em-stack-label"><strong>B2B / PLG ESP</strong>event-driven</div>
+        <div class="em-stack-pills">
+          <span class="em-stack-pill primary">Customer.io</span>
+          <span class="em-stack-pill primary">Iterable</span>
+          <span class="em-stack-pill">ActiveCampaign</span>
+          <span class="em-stack-pill">HubSpot</span>
+          <span class="em-stack-pill">Braze</span>
+        </div>
+      </div>
+      <div class="em-stack-group">
+        <div class="em-stack-label"><strong>Deliverability</strong>monitoring + diagnosis</div>
+        <div class="em-stack-pills">
+          <span class="em-stack-pill primary">GlockApps</span>
+          <span class="em-stack-pill primary">Postmaster Tools</span>
+          <span class="em-stack-pill">Mailbox Validator</span>
+          <span class="em-stack-pill">EasyDMARC</span>
+        </div>
+      </div>
+      <div class="em-stack-group">
+        <div class="em-stack-label"><strong>Data pipeline</strong>event capture + segmentation</div>
+        <div class="em-stack-pills">
+          <span class="em-stack-pill">Segment</span>
+          <span class="em-stack-pill">RudderStack</span>
+          <span class="em-stack-pill">Hightouch</span>
+          <span class="em-stack-pill">Census</span>
+        </div>
+      </div>
+      <div class="em-stack-group">
+        <div class="em-stack-label"><strong>Design + render</strong>email + preview</div>
+        <div class="em-stack-pills">
+          <span class="em-stack-pill">Litmus</span>
+          <span class="em-stack-pill">Email on Acid</span>
+          <span class="em-stack-pill">Stripo</span>
+          <span class="em-stack-pill">BeeFree</span>
+        </div>
+      </div>
+      <div class="em-stack-group">
+        <div class="em-stack-label"><strong>Adjacent automation</strong>cross-system wiring</div>
+        <div class="em-stack-pills">
+          <span class="em-stack-pill">Zapier</span>
+          <span class="em-stack-pill">Make</span>
+          <span class="em-stack-pill">n8n</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ENGAGEMENTS
+     ============================================================ -->
+<section class="em-section" id="engagements">
+  <div class="em-section-inner">
+    <span class="em-section-num">05 / Engagements</span>
+    <h2>Three formats. Flat fee. No percentage of email revenue.</h2>
+    <p class="lead">Some agencies charge a percentage of attributed email revenue. It creates a perverse incentive: over-claim attribution. Flat fee is the only honest model.</p>
+
+    <div class="em-engage-grid">
+      <div class="em-pkg">
+        <div class="em-pkg-spec">// SPEC 01</div>
+        <div class="em-pkg-name">Flow Audit + Roadmap</div>
+        <div class="em-pkg-price">21-day audit <small>deliverability + roadmap</small></div>
+        <p class="desc">Full diagnostic. Zero ongoing commitment.</p>
+        <ul>
+          <li>35-page audit report</li>
+          <li>Deliverability assessment</li>
+          <li>Flow architecture review</li>
+          <li>Segmentation audit</li>
+          <li>90-day rebuild roadmap</li>
+          <li>Executive readout call</li>
+        </ul>
+      </div>
+      <div class="em-pkg featured">
+        <div class="em-pkg-spec" style="margin-top: 4px;">// SPEC 02</div>
+        <div class="em-pkg-name">Lifecycle Engine</div>
+        <div class="em-pkg-price">Monthly cadence <small>4 flows + 8 broadcasts</small></div>
+        <p class="desc">Full program ownership. Most clients renew at month 7.</p>
+        <ul>
+          <li>Everything in Audit</li>
+          <li>12 to 18 flows built / rebuilt</li>
+          <li>Monthly campaign program</li>
+          <li>Deliverability monitoring</li>
+          <li>Monthly performance review</li>
+          <li>Slack workspace access</li>
+        </ul>
+      </div>
+      <div class="em-pkg">
+        <div class="em-pkg-spec">// SPEC 03</div>
+        <div class="em-pkg-name">Embedded Lifecycle Lead</div>
+        <div class="em-pkg-price">Full lifecycle ownership <small>weekly cadence, embedded</small></div>
+        <p class="desc">3 days/wk, interim Head of Lifecycle.</p>
+        <ul>
+          <li>Full team management</li>
+          <li>Hiring support</li>
+          <li>Board-level reporting</li>
+          <li>Roadmap ownership</li>
+          <li>Custom scope</li>
+        </ul>
+      </div>
+    </div>
+
+    <p style="font-family: var(--font-mono); font-size: 12px; color: var(--em-ink-soft); margin-top: 24px;">
+      // Not included: ESP platform fees, SMS, paid list-building, transactional email infra<br>
+      // Engagement cap: 4 active programs &middot; List minimum: 25k subscribers
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+     ============================================================ -->
+<section class="em-section" style="background: var(--em-paper-2);" id="about">
+  <div class="em-section-inner">
+    <span class="em-section-num">06 / About</span>
+    <div class="grid-2" style="gap: 56px; margin-top: 24px; align-items: start;">
+      <div class="placeholder" style="aspect-ratio: 1; min-height: 360px; background: var(--em-paper); border: 1px solid var(--em-rule-strong); border-radius: 0; font-family: var(--font-mono); color: var(--em-ink-soft);">
+        [PHOTO]<br><br>
+        Senior operator portrait,<br>
+        clean, neutral palette,<br>
+        consultant-feel.
+      </div>
+      <div>
+        <h2 style="font-size: 34px;">Nine years inside DTC and B2B teams. Eight running lifecycle programs.</h2>
+        <p style="margin-top: 18px; color: var(--em-ink); font-size: 17px; line-height: 1.7;">Started as a lifecycle marketer at a fast-growth subscription brand. Ran email at two DTC companies through scale-up. Went independent in 2021 because the highest-leverage moment in any email program is always the first 90 days of rebuilding it.</p>
+        <p style="margin-top: 16px; color: var(--em-ink-soft); font-size: 17px; line-height: 1.7;">Monthly deep-dives on Klaviyo and Customer.io. Run a closed Slack for in-house lifecycle leads (250+ members). Cap my client roster at four engagements. I personally operate every account I take. No juniors. No sub-contracting.</p>
+
+        <div class="field-note" style="margin-top: 24px;">
+          <span class="field-note-label">PRIN.01 · Why I refuse percent-of-revenue</span>
+          Percent-of-attributed-revenue compensation creates an incentive to over-claim. Last-click email attribution can be inflated by 40% without anyone catching it. A scoped engagement aligns me to the work, not to the inflation. If your email program doubles in 12 months, the alignment doesn't drift.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FINAL CTA
+     ============================================================ -->
+<section class="em-section" id="cta">
+  <div class="em-section-inner">
+    <div class="final-cta" style="background: var(--em-ink); color: var(--em-paper); padding: 72px 48px; border-radius: 0; max-width: 920px; margin: 0 auto;">
+      <span class="em-section-num" style="color: var(--em-paper); border-color: var(--em-paper);">07 / Talk</span>
+      <h2 style="color: var(--em-paper); font-size: 36px; margin-top: 16px;">Book a 30-minute lifecycle review.</h2>
+      <p style="color: rgba(253, 250, 245, 0.7); max-width: 540px; margin: 16px auto 28px;">Share your ESP read-only access. I'll come to the call with the first three things I would change. Free, regardless of whether you hire me.</p>
+      <a href="#" class="btn btn-primary" style="background: var(--accent);">Pick a time &rarr;</a>
+      <p style="font-family: var(--font-mono); font-size: 12px; margin-top: 22px; color: rgba(253, 250, 245, 0.5);">// If your list is too small (&lt;10k) or your model doesn't fit, I'll tell you and refer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer" style="background: var(--em-paper); border-top-color: var(--em-rule-strong);">
+  <div class="footer-inner">
+    <div>
+      <strong style="font-family: var(--font-mono); font-size: 14px;">SEIGHTON · LIFECYCLE OPERATOR</strong>
+      <p class="mt-16">Building email + lifecycle engines for DTC and B2B, 25k+ subscribers. $120M+ lifetime email revenue managed. Currently taking one new engagement for Q3.</p>
+    </div>
+    <div>
+      <h4>Work</h4>
+      <ul>
+        <li><a href="#strategies">Strategies</a></li>
+        <li><a href="#analytics">Analytics</a></li>
+        <li><a href="#engagements">Engagements</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Slack group</a></li>
+        <li><a href="#">Email</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Operator</h4>
+      <ul>
+        <li>v1 · 2026</li>
+        <li>4-program cap</li>
+        <li>PHT timezone</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/toggle.js"></script>
+</body>
+</html>
